@@ -1589,7 +1589,7 @@ function contactEmailUrl(doctor, formData) {
     `Health concern: ${formData.get("patientMessage")}`,
   ].join("\n");
 
-  return `mailto:vishal@deksontech.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:freehospitalindia@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 function setText(selector, value) {

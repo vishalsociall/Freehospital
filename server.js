@@ -16,7 +16,7 @@ const adminUsersFile = path.join(dataDir, "admin-users.json");
 loadEnvFile();
 
 const port = Number(process.env.PORT || 3000);
-const contactTo = process.env.CONTACT_TO || "vishal@deksontech.com";
+const contactTo = process.env.CONTACT_TO || "freehospitalindia@gmail.com";
 const adminPassword = process.env.ADMIN_PASSWORD || "Red2blue";
 const adminWhatsAppTo = process.env.ADMIN_WHATSAPP_TO || "+917838883008";
 const twilioAccountSid = process.env.TWILIO_ACCOUNT_SID || "";
