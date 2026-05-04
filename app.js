@@ -612,10 +612,12 @@ const DOCTOR_PLACEHOLDER_IMAGE = "/assets/doctor-placeholder.png";
 const CARE_DESK_PHONE = "+917838883008";
 const CARE_DESK_WHATSAPP = "917838883008";
 
-let currentLanguage = localStorage.getItem("freehospitalsLanguage") || "en";
+const storedLanguage = localStorage.getItem("freehospitalsLanguage");
+const hasExplicitLanguageChoice = localStorage.getItem("freehospitalsLanguageExplicit") === "true";
+let currentLanguage = hasExplicitLanguageChoice && storedLanguage ? storedLanguage : "hi";
 const pathLanguage = window.location.pathname.split("/").filter(Boolean)[0];
 if (supportedLanguages.includes(pathLanguage)) currentLanguage = pathLanguage;
-if (!supportedLanguages.includes(currentLanguage)) currentLanguage = "en";
+if (!supportedLanguages.includes(currentLanguage)) currentLanguage = "hi";
 
 function t(key, replacements = {}) {
   const baseLanguage = relatedLanguageBase[currentLanguage];
@@ -1609,6 +1611,11 @@ function setFieldLabel(fieldSelector, value) {
   if (labelText) labelText.textContent = value;
 }
 
+function setOptionText(selector, index, value) {
+  const element = document.querySelector(selector);
+  if (element?.options[index]) element.options[index].textContent = value;
+}
+
 function applyTranslations() {
   document.documentElement.lang = currentLanguage;
   [...languageSelect.options].forEach((option) => {
@@ -1617,24 +1624,20 @@ function applyTranslations() {
   if (!languageSelect.querySelector('option[value="hi"]')) {
     languageSelect.append(new Option("Hindi", "hi"));
   }
+  languageSelect.querySelector('option[value="hi"]').textContent = "\u0939\u093f\u0902\u0926\u0940";
   languageSelect.querySelector('option[value="en"]').textContent = "English";
-  languageSelect.querySelector('option[value="hi"]').textContent = currentLanguage === "hi" ? "\u0939\u093f\u0902\u0926\u0940" : "Hindi";
   languageSelect.value = currentLanguage;
-  document.title = currentLanguage === "en" ? "Freehospitals Doctor Listings" : `${t("findDoctor")} | Freehospitals`;
+  document.title = currentLanguage === "en" ? "Find Doctors | Freehospitals" : "\u0921\u0949\u0915\u094d\u091f\u0930 \u0916\u094b\u091c\u0947\u0902 | Freehospitals";
 
   setText(".language-switcher span", t("language"));
   setText('.nav-links [data-nav="doctors"]', t("navDoctors"));
   setText('.nav-links [data-nav="hospitals"]', t("navHospitals"));
-  setText(".urgent-link", t("urgentCare"));
   if (openAuth) openAuth.dataset.shortLabel = t("loginShort");
-  document.querySelector(".urgent-link").dataset.shortLabel = t("urgentShort");
-  setText(".emergency-banner strong", t("emergencyTitle"));
-  setText(".emergency-banner span", t("emergencyText"));
   setText(".search-copy .eyebrow", t("heroEyebrow"));
   setText("#page-title", t("heroTitle"));
   setText(".search-copy > p:not(.eyebrow)", t("heroCopy"));
   setText('.hero-actions a[href="#doctors"]', t("findDoctor"));
-  setText('.hero-actions a[href="#faq"]', currentLanguage === "hi" ? "सामान्य प्रश्न" : "Common questions");
+  setText('.hero-actions a[href="#faq"]', currentLanguage === "hi" ? "\u0938\u093e\u092e\u093e\u0928\u094d\u092f \u092a\u094d\u0930\u0936\u094d\u0928" : "Common questions");
   setText('label[for="searchInput"] span', t("searchLabel"));
   setPlaceholder("#searchInput", t("searchPlaceholder"));
   setText('label[for="specialtyFilter"] span', t("specialty"));
@@ -1767,7 +1770,53 @@ function applyTranslations() {
   setFieldLabel("#wizardLanguage", t("preferredLanguage"));
   setFieldLabel("#wizardUrgency", t("urgency"));
   setText('#doctorWizard button[type="submit"]', t("showMatches"));
-  setText("#wizardEnquiry", t("askCareDesk"));
+  setText("#wizardEnquiry", currentLanguage === "hi" ? "\u0938\u0902\u092a\u0930\u094d\u0915 \u0905\u0928\u0941\u0930\u094b\u0927 \u092d\u0947\u091c\u0947\u0902" : "Submit request");
+
+  setOptionText("#wizardProblem", 0, currentLanguage === "hi" ? "\u0938\u092e\u0938\u094d\u092f\u093e \u091a\u0941\u0928\u0947\u0902" : "Select concern");
+  setOptionText("#wizardProblem", 1, currentLanguage === "hi" ? "\u092c\u0941\u0916\u093e\u0930, \u0916\u093e\u0902\u0938\u0940, \u0915\u092e\u091c\u094b\u0930\u0940" : "Fever, cough, weakness");
+  setOptionText("#wizardProblem", 2, currentLanguage === "hi" ? "\u0938\u0940\u0928\u0947 \u092e\u0947\u0902 \u0926\u0930\u094d\u0926 \u092f\u093e \u092c\u0940\u092a\u0940" : "Chest pain or BP");
+  setOptionText("#wizardProblem", 3, currentLanguage === "hi" ? "\u0924\u094d\u0935\u091a\u093e, \u092e\u0941\u0902\u0939\u093e\u0938\u0947, \u092c\u093e\u0932 \u091d\u0921\u093c\u0928\u093e" : "Skin, acne, hair fall");
+  setOptionText("#wizardProblem", 4, currentLanguage === "hi" ? "\u0917\u0930\u094d\u092d\u093e\u0935\u0938\u094d\u0925\u093e, \u092a\u0940\u0938\u0940\u0913\u090f\u0938, \u092a\u0940\u0930\u093f\u092f\u0921\u094d\u0938" : "Pregnancy, PCOS, periods");
+  setOptionText("#wizardProblem", 5, currentLanguage === "hi" ? "\u092c\u091a\u094d\u091a\u0947 \u0915\u093e \u092c\u0941\u0916\u093e\u0930 \u092f\u093e \u091f\u0940\u0915\u093e\u0915\u0930\u0923" : "Child fever or vaccination");
+  setOptionText("#wizardProblem", 6, currentLanguage === "hi" ? "\u092a\u0940\u0920 \u0926\u0930\u094d\u0926, \u091c\u094b\u0921\u093c \u0926\u0930\u094d\u0926, \u091a\u094b\u091f" : "Back pain, joint pain, injury");
+  setPlaceholder("#wizardCity", currentLanguage === "hi" ? "\u0926\u093f\u0932\u094d\u0932\u0940, \u0928\u094b\u090f\u0921\u093e, \u0905\u0939\u092e\u0926\u093e\u092c\u093e\u0926" : "Delhi, Noida, Ahmedabad");
+  setOptionText("#wizardPatient", 0, currentLanguage === "hi" ? "\u0935\u092f\u0938\u094d\u0915 \u092f\u093e \u092c\u091a\u094d\u091a\u093e" : "Adult or child");
+  setOptionText("#wizardPatient", 1, currentLanguage === "hi" ? "\u0935\u092f\u0938\u094d\u0915" : "Adult");
+  setOptionText("#wizardPatient", 2, currentLanguage === "hi" ? "\u092c\u091a\u094d\u091a\u093e" : "Child");
+  setOptionText("#wizardLanguage", 0, currentLanguage === "hi" ? "\u0915\u094b\u0908 \u092d\u0940 \u092d\u093e\u0937\u093e" : "Any language");
+  setOptionText("#wizardLanguage", 1, currentLanguage === "hi" ? "\u0939\u093f\u0902\u0926\u0940" : "Hindi");
+  setOptionText("#wizardLanguage", 2, "English");
+  setOptionText("#wizardUrgency", 0, currentLanguage === "hi" ? "\u0938\u093e\u092e\u093e\u0928\u094d\u092f" : "Routine");
+  setOptionText("#wizardUrgency", 1, currentLanguage === "hi" ? "\u0906\u091c" : "Today");
+  setOptionText("#wizardUrgency", 2, currentLanguage === "hi" ? "\u0915\u0932" : "Tomorrow");
+  setOptionText("#patientGender", 0, currentLanguage === "hi" ? "\u092c\u0924\u093e\u0928\u093e \u0928\u0939\u0940\u0902 \u091a\u093e\u0939\u0924\u0947" : "Prefer not to say");
+  setOptionText("#patientGender", 1, currentLanguage === "hi" ? "\u092e\u0939\u093f\u0932\u093e" : "Female");
+  setOptionText("#patientGender", 2, currentLanguage === "hi" ? "\u092a\u0941\u0930\u0941\u0937" : "Male");
+  setOptionText("#patientGender", 3, currentLanguage === "hi" ? "\u0905\u0928\u094d\u092f" : "Other");
+  setOptionText("#preferredContact", 0, currentLanguage === "hi" ? "\u092b\u094b\u0928 \u0915\u0949\u0932" : "Phone call");
+  setOptionText("#preferredContact", 1, "WhatsApp");
+  setOptionText("#preferredContact", 2, currentLanguage === "hi" ? "\u0908\u092e\u0947\u0932" : "Email");
+  setPlaceholder("#preferredTime", currentLanguage === "hi" ? "\u0906\u091c \u0936\u093e\u092e, \u0915\u0932 \u0938\u0941\u092c\u0939" : "Today evening, tomorrow morning");
+  setPlaceholder("#patientMessage", currentLanguage === "hi" ? "\u0915\u0943\u092a\u092f\u093e \u0905\u092a\u0928\u0940 \u091c\u0930\u0942\u0930\u0924 \u0938\u0902\u0915\u094d\u0937\u0947\u092a \u092e\u0947\u0902 \u0932\u093f\u0916\u0947\u0902" : "Briefly describe what you need help with");
+
+  const contactChoiceButtons = document.querySelectorAll('[data-choice-group="preferredContact"] button');
+  if (contactChoiceButtons[0]) contactChoiceButtons[0].textContent = currentLanguage === "hi" ? "\u0915\u0949\u0932" : "Call";
+  if (contactChoiceButtons[1]) contactChoiceButtons[1].textContent = "WhatsApp";
+  if (contactChoiceButtons[2]) contactChoiceButtons[2].textContent = currentLanguage === "hi" ? "\u0908\u092e\u0947\u0932" : "Email";
+  const timeChoiceButtons = document.querySelectorAll('[data-choice-group="preferredTime"] button');
+  const timeChoiceLabels = currentLanguage === "hi"
+    ? ["\u0938\u0941\u092c\u0939", "\u0926\u094b\u092a\u0939\u0930", "\u0936\u093e\u092e", "\u0906\u091c \u0915\u092d\u0940 \u092d\u0940", "\u0915\u0932"]
+    : ["Morning", "Afternoon", "Evening", "Anytime today", "Tomorrow"];
+  timeChoiceButtons.forEach((button, index) => {
+    if (timeChoiceLabels[index]) button.textContent = timeChoiceLabels[index];
+  });
+  const concernChoiceButtons = document.querySelectorAll('[data-choice-group="patientMessage"] button');
+  const concernChoiceLabels = currentLanguage === "hi"
+    ? ["\u092c\u0941\u0916\u093e\u0930", "\u0926\u0930\u094d\u0926", "\u0924\u094d\u0935\u091a\u093e \u0938\u092e\u0938\u094d\u092f\u093e", "\u0917\u0930\u094d\u092d\u093e\u0935\u0938\u094d\u0925\u093e", "\u092c\u091a\u094d\u091a\u094b\u0902 \u0915\u0940 \u0926\u0947\u0916\u092d\u093e\u0932", "\u092b\u0949\u0932\u094b-\u0905\u092a \u0935\u093f\u091c\u093f\u091f"]
+    : ["Fever", "Pain", "Skin issue", "Pregnancy", "Child care", "Follow-up visit"];
+  concernChoiceButtons.forEach((button, index) => {
+    if (concernChoiceLabels[index]) button.textContent = concernChoiceLabels[index];
+  });
 
   specialtyFilter.options[0].textContent = t("allSpecialties");
   [...specialtyFilter.options].forEach((option) => {
@@ -1783,6 +1832,16 @@ function applyTranslations() {
   sortSelect.options[0].textContent = t("recommendedSort");
   sortSelect.options[1].textContent = t("highestRating");
   sortSelect.options[2].textContent = t("soonest");
+
+  if (currentLanguage === "hi") {
+    setText("#contactForm .modal-copy", "\u0905\u092a\u0928\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u0938\u093e\u091d\u093e \u0915\u0930\u0947\u0902\u0964 \u0906\u092a\u0915\u093e \u0905\u0928\u0941\u0930\u094b\u0927 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u0924\u0915 \u092a\u0939\u0941\u0902\u091a \u091c\u093e\u090f\u0917\u093e \u0914\u0930 \u0939\u092e\u093e\u0930\u0940 \u091f\u0940\u092e \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0947\u0917\u0940\u0964");
+    setText(".faq-grid details:nth-child(4) summary", "\u0905\u0928\u0941\u0930\u094b\u0927 \u092d\u0947\u091c\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0915\u094d\u092f\u093e \u0939\u094b\u0917\u093e?");
+    setText(".faq-grid details:nth-child(4) p", "\u0906\u092a\u0915\u093e \u0905\u0928\u0941\u0930\u094b\u0927 \u0939\u092e\u093e\u0930\u0940 \u091f\u0940\u092e \u0924\u0915 \u092a\u0939\u0941\u0902\u091a \u091c\u093e\u090f\u0917\u093e\u0964 \u0907\u0938\u0915\u0947 \u092c\u093e\u0926 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0915\u0947 \u0938\u0939\u0940 \u0921\u0949\u0915\u094d\u091f\u0930 \u0938\u0947 \u091c\u094b\u0921\u093c\u0928\u0947 \u092e\u0947\u0902 \u092e\u0926\u0926 \u0915\u0930\u0947\u0917\u093e\u0964");
+  } else {
+    setText("#contactForm .modal-copy", "Share your details. Your request will be saved for the care desk and our team will contact you.");
+    setText(".faq-grid details:nth-child(4) summary", "What happens after I submit a request?");
+    setText(".faq-grid details:nth-child(4) p", "Your request reaches our team first. The care desk then contacts you and helps connect you with the right doctor.");
+  }
 
   updateAuthButton();
   renderCategoryFilters();
@@ -2223,6 +2282,7 @@ hospitalFilter.addEventListener("input", (event) => {
 languageSelect.addEventListener("change", (event) => {
   currentLanguage = event.target.value;
   localStorage.setItem("freehospitalsLanguage", currentLanguage);
+  localStorage.setItem("freehospitalsLanguageExplicit", "true");
   const selectedSpecialty = listingState.specialty;
   const selectedState = listingState.state;
   const selectedCity = listingState.city;

@@ -20,10 +20,12 @@ let hospitals = [];
 let doctors = [];
 let activeHospital = null;
 let searchTrackTimer = null;
-let currentLanguage = localStorage.getItem("freehospitalsLanguage") || "en";
+const storedLanguage = localStorage.getItem("freehospitalsLanguage");
+const hasExplicitLanguageChoice = localStorage.getItem("freehospitalsLanguageExplicit") === "true";
+let currentLanguage = hasExplicitLanguageChoice && storedLanguage ? storedLanguage : "hi";
 const CARE_DESK_PHONE = "+91 7838883008";
 const CARE_DESK_PHONE_HREF = "+917838883008";
-if (!["en", "hi"].includes(currentLanguage)) currentLanguage = "en";
+if (!["en", "hi"].includes(currentLanguage)) currentLanguage = "hi";
 
 const translations = {
   en: {
@@ -433,6 +435,8 @@ function applyHospitalLandingRoute() {
 function applyHospitalTranslations() {
   document.documentElement.lang = currentLanguage;
   if (hospitalLanguageSelect) hospitalLanguageSelect.value = currentLanguage;
+  if (hospitalLanguageSelect?.querySelector('option[value="hi"]')) hospitalLanguageSelect.querySelector('option[value="hi"]').textContent = "\u0939\u093f\u0902\u0926\u0940";
+  if (hospitalLanguageSelect?.querySelector('option[value="en"]')) hospitalLanguageSelect.querySelector('option[value="en"]').textContent = "English";
   document.title = currentLanguage === "en" ? "Affiliated Hospitals | Freehospitals" : "\u0938\u0902\u092c\u0926\u094d\u0927 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 | Freehospitals";
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = t(element.dataset.i18n);
@@ -467,6 +471,7 @@ function rerenderHospitalLanguage() {
 hospitalLanguageSelect?.addEventListener("change", (event) => {
   currentLanguage = event.target.value;
   localStorage.setItem("freehospitalsLanguage", currentLanguage);
+  localStorage.setItem("freehospitalsLanguageExplicit", "true");
   rerenderHospitalLanguage();
 });
 

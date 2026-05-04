@@ -1,12 +1,12 @@
 ﻿<!doctype html>
-<html lang="en">
+<html lang="hi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Freehospitals Doctor Listings</title>
+    <title>डॉक्टर खोजें | Freehospitals</title>
     <meta
       name="description"
-      content="Find verified doctors across India by specialty, state, city, hospital affiliation, language, and availability."
+      content="भारत भर में सत्यापित डॉक्टर खोजें। विशेषता, राज्य, शहर, अस्पताल या क्लिनिक और उपलब्ध समय के आधार पर सही डॉक्टर चुनें।"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,92 +22,85 @@
       <a class="brand" href="#" aria-label="Freehospitals home">
         <img class="brand-logo" src="assets/freehospitals-logo.png" alt="Freehospitals" />
       </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav">मेनू</button>
       <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
-        <a href="#doctors" data-nav="doctors">Find Doctors</a>
-        <a href="hospitals.html" data-nav="hospitals">Find Hospitals</a>
+        <a href="#doctors" data-nav="doctors">डॉक्टर खोजें</a>
+        <a href="hospitals.html" data-nav="hospitals">अस्पताल खोजें</a>
       </nav>
       <div class="top-actions">
         <label class="language-switcher" for="languageSelect">
-          <span>Language</span>
+          <span>भाषा</span>
           <select id="languageSelect" aria-label="Choose language">
-            <option value="en">English</option>
             <option value="hi">&#2361;&#2367;&#2306;&#2342;&#2368;</option>
+            <option value="en">English</option>
           </select>
         </label>
-        <a class="urgent-link" href="tel:108">Need urgent care?</a>
       </div>
     </header>
 
     <main>
-      <section class="emergency-banner" aria-label="Emergency notice">
-        <strong>Medical emergency?</strong>
-        <span>Call local emergency services or visit the nearest hospital immediately. Freehospitals helps with doctor discovery and contact support.</span>
-      </section>
-
       <section class="search-panel" aria-labelledby="page-title">
         <div class="search-copy">
-          <p class="eyebrow">Find the right doctor faster</p>
-          <h1 id="page-title">Book trusted care near you.</h1>
+          <p class="eyebrow">सही डॉक्टर जल्दी खोजें</p>
+          <h1 id="page-title">अपने पास भरोसेमंद डॉक्टर ढूंढें।</h1>
           <p>
-            Compare verified doctors by specialty, experience, patient rating,
-            language, and the soonest available appointment.
+            विशेषता, अनुभव, मरीजों की रेटिंग, भाषा और उपलब्ध समय के आधार पर सही डॉक्टर चुनें।
           </p>
           <div class="hero-actions">
-            <a class="primary-link" href="#doctors">Find a doctor</a>
-            <a class="secondary-link" href="#faq">Common questions</a>
+            <a class="primary-link" href="#doctors">डॉक्टर खोजें</a>
+            <a class="secondary-link" href="#faq">सामान्य प्रश्न</a>
           </div>
         </div>
 
         <form class="wizard-card hero-wizard" id="doctorWizard" aria-labelledby="wizard-title">
           <div class="hero-wizard-copy">
-            <p class="eyebrow">Guided search</p>
-            <h2 id="wizard-title">Find my doctor</h2>
-            <p id="wizardCopyText">Answer a few quick questions and we will set up the search for you.</p>
+            <p class="eyebrow">मार्गदर्शित खोज</p>
+            <h2 id="wizard-title">मुझे डॉक्टर खोजने में मदद करें</h2>
+            <p id="wizardCopyText">कुछ छोटे सवालों के जवाब दें, हम आपके लिए सही खोज तैयार कर देंगे।</p>
           </div>
           <label class="field">
-            <span>What problem are you facing?</span>
+            <span>आपको किस तरह की परेशानी है?</span>
             <select id="wizardProblem">
-              <option value="">Select concern</option>
-              <option value="General Physician">Fever, cough, weakness</option>
-              <option value="Cardiologist">Chest pain or BP</option>
-              <option value="Dermatologist">Skin, acne, hair fall</option>
-              <option value="Gynecologist">Pregnancy, PCOS, periods</option>
-              <option value="Pediatrician">Child fever or vaccination</option>
-              <option value="Orthopedic Surgeon">Back pain, joint pain, injury</option>
+              <option value="">समस्या चुनें</option>
+              <option value="General Physician">बुखार, खांसी, कमजोरी</option>
+              <option value="Cardiologist">सीने में दर्द या बीपी</option>
+              <option value="Dermatologist">त्वचा, मुंहासे, बाल झड़ना</option>
+              <option value="Gynecologist">गर्भावस्था, पीसीओएस, पीरियड्स</option>
+              <option value="Pediatrician">बच्चे का बुखार या टीकाकरण</option>
+              <option value="Orthopedic Surgeon">पीठ दर्द, जोड़ दर्द, चोट</option>
             </select>
           </label>
           <label class="field">
-            <span>Which city are you in?</span>
-            <input id="wizardCity" type="text" placeholder="Delhi, Noida, Ahmedabad" />
+            <span>आप किस शहर में हैं?</span>
+            <input id="wizardCity" type="text" placeholder="दिल्ली, नोएडा, अहमदाबाद" />
           </label>
           <label class="field">
-            <span>Who is the patient?</span>
+            <span>मरीज कौन है?</span>
             <select id="wizardPatient">
-              <option value="">Adult or child</option>
-              <option value="adult">Adult</option>
-              <option value="child">Child</option>
+              <option value="">वयस्क या बच्चा</option>
+              <option value="adult">वयस्क</option>
+              <option value="child">बच्चा</option>
             </select>
           </label>
           <label class="field">
-            <span>Preferred language</span>
+            <span>पसंदीदा भाषा</span>
             <select id="wizardLanguage">
-              <option value="">Any language</option>
-              <option value="Hindi">Hindi</option>
+              <option value="">कोई भी भाषा</option>
+              <option value="Hindi">हिंदी</option>
               <option value="English">English</option>
             </select>
           </label>
           <label class="field">
-            <span>Urgency</span>
+            <span>कितनी जल्दी चाहिए?</span>
             <select id="wizardUrgency">
-              <option value="All">Routine</option>
-              <option value="Today">Today</option>
-              <option value="Tomorrow">Tomorrow</option>
+              <option value="All">सामान्य</option>
+              <option value="Today">आज</option>
+              <option value="Tomorrow">कल</option>
             </select>
           </label>
           <div class="contact-actions">
-            <button class="primary-button" type="submit">Show matches</button>
-            <button class="save-button" id="wizardEnquiry" type="button">Ask care desk</button>
+            <button class="primary-button" type="submit">डॉक्टर दिखाएं</button>
+            <button class="save-button" id="wizardEnquiry" type="button">संपर्क अनुरोध भेजें</button>
           </div>
         </form>
 
@@ -168,11 +161,11 @@
           </label>
         </form>
         <div class="quick-searches" aria-label="Popular searches">
-          <span>Popular:</span>
-          <button type="button" data-quick-specialty="Cardiologist" data-quick-state="Delhi" data-quick-city="New Delhi">Cardiologist in Delhi</button>
-          <button type="button" data-quick-specialty="Dermatologist" data-quick-state="Maharashtra" data-quick-city="Mumbai">Dermatologist in Mumbai</button>
-          <button type="button" data-quick-specialty="Gynecologist" data-quick-state="Uttar Pradesh" data-quick-city="Noida">Gynecologist in Noida</button>
-          <button type="button" data-quick-specialty="Orthopedic Surgeon" data-quick-state="Haryana" data-quick-city="Gurugram">Orthopedic in Gurugram</button>
+          <span>लोकप्रिय खोज:</span>
+          <button type="button" data-quick-specialty="Cardiologist" data-quick-state="Delhi" data-quick-city="New Delhi">दिल्ली में कार्डियोलॉजिस्ट</button>
+          <button type="button" data-quick-specialty="Dermatologist" data-quick-state="Maharashtra" data-quick-city="Mumbai">मुंबई में त्वचा रोग विशेषज्ञ</button>
+          <button type="button" data-quick-specialty="Gynecologist" data-quick-state="Uttar Pradesh" data-quick-city="Noida">नोएडा में स्त्री रोग विशेषज्ञ</button>
+          <button type="button" data-quick-specialty="Orthopedic Surgeon" data-quick-state="Haryana" data-quick-city="Gurugram">गुरुग्राम में ऑर्थोपेडिक डॉक्टर</button>
         </div>
       </section>
 
@@ -180,27 +173,27 @@
         <aside class="sidebar" aria-label="Listing controls">
           <div class="panel">
             <div class="panel-heading">
-              <h2>Filter By</h2>
-              <button type="button" id="resetFilters">Clear All</button>
-              <button type="button" id="closeFilters">Close</button>
+              <h2>फिल्टर चुनें</h2>
+              <button type="button" id="resetFilters">सभी हटाएं</button>
+              <button type="button" id="closeFilters">बंद करें</button>
             </div>
             <div class="active-filter-list" id="activeFilterList" aria-live="polite"></div>
             <div class="filter-group" id="categoryFilters">
-              <h3>Categories</h3>
+              <h3>श्रेणियां</h3>
             </div>
             <div class="filter-group" id="languageFilters">
-              <h3>Languages</h3>
+              <h3>भाषाएं</h3>
               <label><input type="checkbox" name="language" value="English" /> English</label>
-              <label><input type="checkbox" name="language" value="Hindi" /> Hindi</label>
+              <label><input type="checkbox" name="language" value="Hindi" /> हिंदी</label>
             </div>
             <div class="filter-group" id="timeFilters">
-              <h3>Time Preference</h3>
-              <label><input type="checkbox" name="time" value="Morning" /> Morning</label>
-              <label><input type="checkbox" name="time" value="Afternoon" /> Afternoon</label>
-              <label><input type="checkbox" name="time" value="Evening" /> Evening</label>
+              <h3>समय वरीयता</h3>
+              <label><input type="checkbox" name="time" value="Morning" /> सुबह</label>
+              <label><input type="checkbox" name="time" value="Afternoon" /> दोपहर</label>
+              <label><input type="checkbox" name="time" value="Evening" /> शाम</label>
             </div>
             <div class="filter-group" id="ratingFilters">
-              <h3>Minimum Rating</h3>
+              <h3>न्यूनतम रेटिंग</h3>
               <input id="ratingRange" type="range" min="4" max="5" step="0.1" value="4" />
               <output id="ratingOutput" for="ratingRange">4.0+</output>
             </div>
@@ -211,43 +204,43 @@
               src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=720&q=80"
               alt="Clinician reviewing patient notes on a tablet"
             />
-            <h2>Not sure who to choose?</h2>
-            <p>Share symptoms and preferences. A care coordinator can help match the right specialist.</p>
-            <button class="primary-button" id="generalEnquiryButton" type="button">Help me find a doctor</button>
+            <h2>समझ नहीं आ रहा किसे चुनें?</h2>
+            <p>अपने लक्षण और पसंद बताएं। हमारी टीम सही डॉक्टर तक पहुंचने में मदद करेगी।</p>
+            <button class="primary-button" id="generalEnquiryButton" type="button">मुझे डॉक्टर खोजने में मदद करें</button>
           </div>
         </aside>
 
         <section class="results" aria-live="polite">
           <div class="results-bar">
             <div>
-              <p id="resultCount">Showing doctors</p>
-              <h2>Meet Our <em>Experts</em></h2>
+              <p id="resultCount">डॉक्टर दिखाए जा रहे हैं</p>
+              <h2>हमारे <em>विशेषज्ञ</em></h2>
             </div>
             <label class="listing-search" for="listingSearchInput">
-              <span>Search for Doctors</span>
-              <input id="listingSearchInput" type="search" placeholder="Search for Doctors" />
-              <button type="button" id="listingSearchButton" aria-label="Search doctors">Search</button>
+              <span>डॉक्टर खोजें</span>
+              <input id="listingSearchInput" type="search" placeholder="डॉक्टर खोजें" />
+              <button type="button" id="listingSearchButton" aria-label="डॉक्टर खोजें">खोजें</button>
             </label>
             <label class="sort-control" for="sortSelect">
-              <span>Sort by</span>
+              <span>क्रमबद्ध करें</span>
               <select id="sortSelect">
-                <option value="recommended">Recommended</option>
-                <option value="rating">Highest rating</option>
-                <option value="soonest">Soonest available</option>
+                <option value="recommended">सुझाए गए</option>
+                <option value="rating">सबसे अच्छी रेटिंग</option>
+                <option value="soonest">सबसे जल्दी उपलब्ध</option>
               </select>
             </label>
-            <button class="filter-toggle" id="openFilters" type="button">Filter results</button>
+            <button class="filter-toggle" id="openFilters" type="button">फिल्टर</button>
           </div>
 
           <div class="doctor-list" id="doctorList"></div>
           <div class="empty-state" id="emptyState" hidden>
-            <h2>No doctors match those filters.</h2>
-            <p id="emptyStateCopy">Try widening the location, availability, or rating range.</p>
+            <h2>इन फिल्टर के अनुसार कोई डॉक्टर नहीं मिला।</h2>
+            <p id="emptyStateCopy">शहर, उपलब्ध समय या रेटिंग बदलकर फिर से खोजें।</p>
             <div class="nearby-suggestions" id="nearbySuggestions"></div>
             <div class="empty-actions">
-              <button class="primary-button" type="button" id="emptyReset">Reset filters</button>
-              <button class="save-button" type="button" id="emptyEnquiry">Help me find a doctor</button>
-            <a class="call-button" href="tel:+917838883008">Call care desk</a>
+              <button class="primary-button" type="button" id="emptyReset">फिल्टर रीसेट करें</button>
+              <button class="save-button" type="button" id="emptyEnquiry">मदद चाहिए</button>
+            <a class="call-button" href="tel:+917838883008">केयर डेस्क को कॉल करें</a>
             </div>
           </div>
         </section>
@@ -255,25 +248,25 @@
 
       <section class="faq-section" id="faq" aria-labelledby="faq-title">
         <div class="section-copy">
-          <p class="eyebrow">Common questions</p>
-          <h2 id="faq-title">Clear answers before you contact.</h2>
+          <p class="eyebrow">सामान्य प्रश्न</p>
+          <h2 id="faq-title">संपर्क करने से पहले जरूरी जानकारी।</h2>
         </div>
         <div class="faq-grid">
           <details open>
-            <summary>Is the contact request free?</summary>
-            <p>Yes. The request is free of cost. Any medical consultation terms are confirmed by the care desk or clinic.</p>
+            <summary>क्या संपर्क अनुरोध मुफ्त है?</summary>
+            <p>हां। अनुरोध भेजना पूरी तरह मुफ्त है। इलाज या परामर्श से जुड़ी शर्तें डॉक्टर या अस्पताल बताएंगे।</p>
           </details>
           <details>
-            <summary>Can I find hospital-affiliated doctors?</summary>
-            <p>Yes. Use the hospital or clinic search field to find doctors linked to a hospital, or search private clinic doctors.</p>
+            <summary>क्या मैं अस्पताल से जुड़े डॉक्टर खोज सकता हूं?</summary>
+            <p>हां। अस्पताल या क्लिनिक के नाम से खोजकर आप अस्पताल से जुड़े डॉक्टर और निजी क्लिनिक दोनों देख सकते हैं।</p>
           </details>
           <details>
-            <summary>What should I do in an emergency?</summary>
-            <p>Call emergency services immediately. This website is for discovery and contact support, not emergency care.</p>
+            <summary>आपात स्थिति में क्या करना चाहिए?</summary>
+            <p>ऐसी स्थिति में तुरंत नजदीकी अस्पताल जाएं या स्थानीय आपातकालीन सेवाओं से संपर्क करें। यह वेबसाइट खोज और संपर्क सहायता के लिए है।</p>
           </details>
           <details>
-            <summary>Can I use WhatsApp?</summary>
-            <p>Yes. Doctor cards and profiles include WhatsApp and call options for the centralized care desk.</p>
+            <summary>अनुरोध भेजने के बाद क्या होगा?</summary>
+            <p>आपका अनुरोध हमारी टीम तक पहुंच जाएगा। इसके बाद केयर डेस्क आपसे संपर्क करके सही डॉक्टर से जोड़ने में मदद करेगा।</p>
           </details>
         </div>
       </section>
@@ -282,16 +275,16 @@
     <footer class="site-footer">
       <div class="footer-brand">
         <strong>Freehospitals</strong>
-        <span>Freehospitals helps patients discover doctors and request contact support.</span>
+        <span>Freehospitals मरीजों को डॉक्टर खोजने और संपर्क अनुरोध भेजने में मदद करता है।</span>
       </div>
       <nav aria-label="Footer navigation">
-        <a href="#doctors">Doctors</a>
-        <a href="hospitals.html">Affiliated Hospitals</a>
-        <a href="#faq">FAQ</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms</a>
+        <a href="#doctors">डॉक्टर</a>
+        <a href="hospitals.html">अस्पताल</a>
+        <a href="#faq">प्रश्न</a>
+        <a href="privacy.html">गोपनीयता नीति</a>
+        <a href="terms.html">नियम</a>
       </nav>
-      <a class="footer-call" href="tel:+917838883008">Call care desk</a>
+      <a class="footer-call" href="tel:+917838883008">केयर डेस्क को कॉल करें</a>
     </footer>
 
     <dialog class="modal" id="authModal">
@@ -331,14 +324,13 @@
       <form class="modal-card" id="contactForm">
         <div class="modal-heading">
           <div>
-            <p class="eyebrow">Contact doctor</p>
-            <h2 id="contactDoctorName">Request a callback</h2>
+            <p class="eyebrow">डॉक्टर से संपर्क</p>
+            <h2 id="contactDoctorName">संपर्क अनुरोध भेजें</h2>
           </div>
           <button class="icon-button" type="button" data-close="contactModal" aria-label="Close contact form">x</button>
         </div>
         <p class="modal-copy">
-          Share your details and preferred time. We will save this request for the care desk, then you can call,
-          WhatsApp, or email directly.
+          अपनी जानकारी साझा करें। आपका अनुरोध केयर डेस्क तक पहुंच जाएगा और हमारी टीम आपसे संपर्क करेगी।
         </p>
         <input id="selectedDoctorId" name="doctorId" type="hidden" />
         <label class="hidden-field" for="website">
@@ -346,87 +338,87 @@
           <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
         </label>
         <label class="field" for="patientName">
-          <span>Patient name</span>
-          <input id="patientName" name="patientName" type="text" placeholder="Patient full name" required />
+          <span>मरीज का नाम</span>
+          <input id="patientName" name="patientName" type="text" placeholder="मरीज का पूरा नाम" required />
         </label>
         <label class="field" for="patientPhone">
-          <span>Mobile number</span>
-          <input id="patientPhone" name="patientPhone" type="tel" placeholder="10 digit mobile number" pattern="^(\+91|91|0)?[6-9][0-9]{9}$" required />
+          <span>मोबाइल नंबर</span>
+          <input id="patientPhone" name="patientPhone" type="tel" placeholder="10 अंकों का मोबाइल नंबर" pattern="^(\+91|91|0)?[6-9][0-9]{9}$" required />
         </label>
         <label class="field" for="patientEmail">
-          <span>Email</span>
+          <span>ईमेल</span>
           <input id="patientEmail" name="patientEmail" type="email" placeholder="you@example.com" required />
         </label>
         <label class="field" for="patientCity">
-          <span>City</span>
-          <input id="patientCity" name="patientCity" type="text" placeholder="Your city" required />
+          <span>शहर</span>
+          <input id="patientCity" name="patientCity" type="text" placeholder="आपका शहर" required />
         </label>
         <div class="form-grid compact">
           <label class="field" for="patientAge">
-            <span>Age</span>
-            <input id="patientAge" name="patientAge" type="number" min="0" max="120" placeholder="Age" />
+            <span>उम्र</span>
+            <input id="patientAge" name="patientAge" type="number" min="0" max="120" placeholder="उम्र" />
           </label>
           <label class="field" for="patientGender">
-            <span>Gender</span>
+            <span>लिंग</span>
             <select id="patientGender" name="patientGender">
-              <option value="">Prefer not to say</option>
-              <option value="Female">Female</option>
-              <option value="Male">Male</option>
-              <option value="Other">Other</option>
+              <option value="">बताना नहीं चाहते</option>
+              <option value="Female">महिला</option>
+              <option value="Male">पुरुष</option>
+              <option value="Other">अन्य</option>
             </select>
           </label>
         </div>
         <label class="field" for="preferredContact">
-          <span>Preferred contact method</span>
+          <span>संपर्क का पसंदीदा तरीका</span>
           <div class="choice-chips" data-choice-group="preferredContact">
-            <button type="button" data-choice="Phone call">Call</button>
+            <button type="button" data-choice="Phone call">कॉल</button>
             <button type="button" data-choice="WhatsApp">WhatsApp</button>
-            <button type="button" data-choice="Email">Email</button>
+            <button type="button" data-choice="Email">ईमेल</button>
           </div>
           <select id="preferredContact" name="preferredContact">
-            <option value="Phone call">Phone call</option>
+            <option value="Phone call">फोन कॉल</option>
             <option value="WhatsApp">WhatsApp</option>
-            <option value="Email">Email</option>
+            <option value="Email">ईमेल</option>
           </select>
         </label>
         <label class="field" for="preferredTime">
-          <span>Preferred time</span>
+          <span>पसंदीदा समय</span>
           <div class="choice-chips" data-choice-group="preferredTime">
-            <button type="button" data-choice="Morning">Morning</button>
-            <button type="button" data-choice="Afternoon">Afternoon</button>
-            <button type="button" data-choice="Evening">Evening</button>
-            <button type="button" data-choice="Anytime today">Anytime today</button>
-            <button type="button" data-choice="Tomorrow">Tomorrow</button>
+            <button type="button" data-choice="Morning">सुबह</button>
+            <button type="button" data-choice="Afternoon">दोपहर</button>
+            <button type="button" data-choice="Evening">शाम</button>
+            <button type="button" data-choice="Anytime today">आज कभी भी</button>
+            <button type="button" data-choice="Tomorrow">कल</button>
           </div>
-          <input id="preferredTime" name="preferredTime" type="text" placeholder="Today evening, tomorrow morning" />
+          <input id="preferredTime" name="preferredTime" type="text" placeholder="आज शाम, कल सुबह" />
         </label>
         <label class="field" for="patientMessage">
-          <span>Health concern</span>
+          <span>स्वास्थ्य संबंधी परेशानी</span>
           <div class="choice-chips" data-choice-group="patientMessage">
-            <button type="button" data-choice="Fever">Fever</button>
-            <button type="button" data-choice="Pain">Pain</button>
-            <button type="button" data-choice="Skin issue">Skin issue</button>
-            <button type="button" data-choice="Pregnancy">Pregnancy</button>
-            <button type="button" data-choice="Child care">Child care</button>
-            <button type="button" data-choice="Follow-up visit">Follow-up visit</button>
+            <button type="button" data-choice="Fever">बुखार</button>
+            <button type="button" data-choice="Pain">दर्द</button>
+            <button type="button" data-choice="Skin issue">त्वचा समस्या</button>
+            <button type="button" data-choice="Pregnancy">गर्भावस्था</button>
+            <button type="button" data-choice="Child care">बच्चों की देखभाल</button>
+            <button type="button" data-choice="Follow-up visit">फॉलो-अप विजिट</button>
           </div>
-          <textarea id="patientMessage" name="patientMessage" placeholder="Briefly describe what you need help with" required></textarea>
+          <textarea id="patientMessage" name="patientMessage" placeholder="कृपया अपनी जरूरत संक्षेप में लिखें" required></textarea>
         </label>
         <label class="consent-line" for="patientConsent">
           <input id="patientConsent" name="patientConsent" type="checkbox" required />
-          <span>I agree that Freehospitals may contact me by phone, WhatsApp, or email about this request.</span>
+          <span>मैं सहमत हूं कि Freehospitals इस अनुरोध के बारे में मुझसे संपर्क कर सकता है।</span>
         </label>
         <div class="contact-actions">
-          <button class="primary-button" type="submit">Submit request</button>
+          <button class="primary-button" type="submit">अनुरोध भेजें</button>
         </div>
         <div class="success-card" id="successCard" hidden>
-          <strong>Your request has been saved.</strong>
-          <span>Care desk will contact you soon.</span>
+          <strong>आपका अनुरोध सुरक्षित हो गया है।</strong>
+          <span>केयर डेस्क जल्द आपसे संपर्क करेगा।</span>
           <div class="contact-actions">
-            <button class="save-button" id="anotherRequest" type="button">Submit another request</button>
+            <button class="save-button" id="anotherRequest" type="button">एक और अनुरोध भेजें</button>
           </div>
         </div>
-        <p class="form-note" id="contactMessage">Submit once and the care desk will get in touch.</p>
+        <p class="form-note" id="contactMessage">अनुरोध भेजें, हमारी टीम आपसे संपर्क करेगी।</p>
       </form>
     </dialog>
 

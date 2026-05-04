@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Affiliated Hospitals | Freehospitals</title>
-    <meta name="description" content="Search affiliated hospitals on Freehospitals by state, city, hospital type, specialty, and services." />
+    <title>अस्पताल खोजें | Freehospitals</title>
+    <meta name="description" content="Freehospitals पर अस्पताल खोजें। राज्य, शहर, अस्पताल प्रकार, विशेषता और सेवाओं के आधार पर सही अस्पताल देखें।" />
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
     <link rel="stylesheet" href="/styles.css?v=20260413-2" />
   </head>
@@ -13,53 +13,52 @@
       <a class="brand" href="/index.html" aria-label="Freehospitals home">
         <img class="brand-logo" src="/assets/freehospitals-logo.png" alt="Freehospitals" />
       </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav">मेनू</button>
       <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
-        <a href="/index.html#doctors" data-i18n="navDoctors">Find Doctors</a>
-        <a href="/hospitals.html" data-i18n="navHospitals">Find Hospitals</a>
+        <a href="/index.html#doctors" data-i18n="navDoctors">डॉक्टर खोजें</a>
+        <a href="/hospitals.html" data-i18n="navHospitals">अस्पताल खोजें</a>
       </nav>
       <div class="top-actions">
         <label class="language-switcher" for="hospitalLanguageSelect">
-          <span data-i18n="language">Language</span>
+          <span data-i18n="language">भाषा</span>
           <select id="hospitalLanguageSelect" aria-label="Choose language">
+            <option value="hi">हिंदी</option>
             <option value="en">English</option>
-            <option value="hi">Hindi</option>
           </select>
         </label>
-        <a class="urgent-link" href="tel:108" data-i18n="urgentCare">Need urgent care?</a>
       </div>
     </header>
 
     <main>
       <section class="search-panel hospital-hero">
         <div class="search-copy">
-          <p class="eyebrow" data-i18n="affiliatedHospitals">Affiliated hospitals</p>
-          <h1 data-i18n="hospitalHeroTitle">Find hospitals connected with care support.</h1>
-          <p data-i18n="hospitalHeroText">Search by hospital name, city, state, specialty, or service. The Freehospitals care desk can help you connect.</p>
+          <p class="eyebrow" data-i18n="affiliatedHospitals">संबद्ध अस्पताल</p>
+          <h1 data-i18n="hospitalHeroTitle">केयर सपोर्ट से जुड़े अस्पताल खोजें।</h1>
+          <p data-i18n="hospitalHeroText">अस्पताल नाम, शहर, राज्य, विशेषता या सेवा के आधार पर खोजें। Freehospitals केयर डेस्क आपको सही जगह तक पहुंचने में मदद करेगा।</p>
           <div class="hero-actions">
-            <a class="primary-link" href="#hospitals" data-i18n="searchHospitals">Search hospitals</a>
-            <a class="secondary-link" href="/index.html#doctors" data-i18n="findDoctors">Find doctors</a>
+            <a class="primary-link" href="#hospitals" data-i18n="searchHospitals">अस्पताल खोजें</a>
+            <a class="secondary-link" href="/index.html#doctors" data-i18n="findDoctors">डॉक्टर खोजें</a>
           </div>
         </div>
         <form class="finder" id="hospitalFinder">
           <label class="field wide" for="hospitalSearch">
-            <span data-i18n="hospitalSearchLabel">Hospital, specialty, service, or city</span>
-            <input id="hospitalSearch" type="search" placeholder="Try cardiology, emergency, Ahmedabad" />
+            <span data-i18n="hospitalSearchLabel">अस्पताल, विशेषता, सेवा या शहर</span>
+            <input id="hospitalSearch" type="search" placeholder="जैसे कार्डियोलॉजी, इमरजेंसी, अहमदाबाद" />
           </label>
           <label class="field" for="hospitalType">
-            <span data-i18n="hospitalType">Hospital type</span>
+            <span data-i18n="hospitalType">अस्पताल प्रकार</span>
             <select id="hospitalType"></select>
           </label>
           <label class="field" for="hospitalState">
-            <span data-i18n="state">State</span>
+            <span data-i18n="state">राज्य</span>
             <select id="hospitalState"></select>
           </label>
           <label class="field" for="hospitalCity">
-            <span data-i18n="city">City</span>
+            <span data-i18n="city">शहर</span>
             <select id="hospitalCity"></select>
           </label>
           <label class="field wide" for="hospitalService">
-            <span data-i18n="specialtyOrService">Specialty or service</span>
+            <span data-i18n="specialtyOrService">विशेषता या सेवा</span>
             <select id="hospitalService"></select>
           </label>
         </form>
@@ -69,27 +68,27 @@
         <aside class="sidebar">
           <div class="panel">
             <div class="panel-heading">
-              <h2 data-i18n="searchCriteria">Search criteria</h2>
-              <button type="button" id="resetHospitalFilters" data-i18n="reset">Reset</button>
+              <h2 data-i18n="searchCriteria">खोज मानदंड</h2>
+              <button type="button" id="resetHospitalFilters" data-i18n="reset">रीसेट</button>
             </div>
-            <p class="form-note" data-i18n="quickFilters">Use quick filters to refine the hospital list.</p>
+            <p class="form-note" data-i18n="quickFilters">अस्पताल सूची को बेहतर बनाने के लिए फिल्टर चुनें।</p>
             <div class="filter-group" id="hospitalTypeFilters">
-              <h3 data-i18n="hospitalTypes">Hospital types</h3>
+              <h3 data-i18n="hospitalTypes">अस्पताल प्रकार</h3>
             </div>
             <div class="filter-group" id="hospitalServiceFilters">
-              <h3 data-i18n="servicesSpecialties">Services and specialties</h3>
+              <h3 data-i18n="servicesSpecialties">सेवाएं और विशेषताएं</h3>
             </div>
             <div class="filter-group" id="hospitalTrustFilters">
-              <h3 data-i18n="trust">Trust</h3>
-              <label><input type="checkbox" id="verifiedHospitalsOnly" /> <span data-i18n="verifiedHospitalsOnly">Verified hospitals only</span></label>
+              <h3 data-i18n="trust">विश्वसनीयता</h3>
+              <label><input type="checkbox" id="verifiedHospitalsOnly" /> <span data-i18n="verifiedHospitalsOnly">सिर्फ सत्यापित अस्पताल</span></label>
             </div>
           </div>
         </aside>
         <section class="results">
           <div class="results-bar">
             <div>
-              <p id="hospitalCount">Loading hospitals</p>
-              <h2 data-i18n="hospitalMatches">Affiliated hospital matches</h2>
+              <p id="hospitalCount">अस्पताल लोड हो रहे हैं</p>
+              <h2 data-i18n="hospitalMatches">उपलब्ध अस्पताल</h2>
             </div>
           </div>
           <div class="hospital-list" id="hospitalList"></div>
@@ -102,54 +101,54 @@
       <form class="modal-card" id="hospitalRequestForm">
         <div class="modal-heading">
           <div>
-            <p class="eyebrow" data-i18n="hospitalRequest">Hospital request</p>
-            <h2 id="hospitalRequestTitle">Request help</h2>
+            <p class="eyebrow" data-i18n="hospitalRequest">अस्पताल अनुरोध</p>
+            <h2 id="hospitalRequestTitle">संपर्क अनुरोध भेजें</h2>
           </div>
           <button class="icon-button" type="button" data-close-hospital-request aria-label="Close">x</button>
         </div>
-        <p class="form-note error" data-i18n="emergencyDisclaimer">For medical emergencies, call local emergency services or visit the nearest hospital immediately. Freehospitals helps with discovery and coordination only.</p>
+        <p class="form-note error" data-i18n="emergencyDisclaimer">आपात स्थिति में तुरंत नजदीकी अस्पताल जाएं या स्थानीय आपातकालीन सेवाओं से संपर्क करें। Freehospitals केवल खोज और समन्वय में मदद करता है।</p>
         <input name="hospitalId" type="hidden" />
         <label class="field">
-          <span data-i18n="patientName">Patient name</span>
+          <span data-i18n="patientName">मरीज का नाम</span>
           <input name="patientName" required />
         </label>
         <label class="field">
-          <span data-i18n="mobileNumber">Mobile number</span>
+          <span data-i18n="mobileNumber">मोबाइल नंबर</span>
           <input name="patientPhone" required />
         </label>
         <label class="field">
-          <span data-i18n="email">Email</span>
+          <span data-i18n="email">ईमेल</span>
           <input name="patientEmail" type="email" required />
         </label>
         <label class="field">
-          <span data-i18n="city">City</span>
+          <span data-i18n="city">शहर</span>
           <input name="patientCity" required />
         </label>
         <label class="field">
-          <span data-i18n="helpWith">What do you need help with?</span>
+          <span data-i18n="helpWith">आपको किस बात में मदद चाहिए?</span>
           <textarea name="patientMessage" required></textarea>
         </label>
         <label class="consent-line">
           <input name="patientConsent" type="checkbox" required />
-          <span data-i18n="hospitalConsent">I agree that Freehospitals may contact me about this hospital request.</span>
+          <span data-i18n="hospitalConsent">मैं सहमत हूं कि Freehospitals इस अस्पताल अनुरोध के बारे में मुझसे संपर्क कर सकता है।</span>
         </label>
-        <button class="primary-button" type="submit" data-i18n="submitRequest">Submit request</button>
-        <p class="form-note" id="hospitalRequestMessage">Submit once, then call or WhatsApp the care desk.</p>
+        <button class="primary-button" type="submit" data-i18n="submitRequest">अनुरोध भेजें</button>
+        <p class="form-note" id="hospitalRequestMessage">अनुरोध भेजें, हमारी टीम जल्द आपसे संपर्क करेगी।</p>
       </form>
     </dialog>
 
     <footer class="site-footer">
       <div class="footer-brand">
         <strong>Freehospitals</strong>
-        <span data-i18n="footerText">Freehospitals helps patients discover doctors and request contact support.</span>
+        <span data-i18n="footerText">Freehospitals मरीजों को डॉक्टर खोजने और संपर्क अनुरोध भेजने में मदद करता है।</span>
       </div>
       <nav aria-label="Footer navigation">
-        <a href="/index.html#doctors" data-i18n="navDoctors">Doctors</a>
-        <a href="/hospitals.html" data-i18n="navHospitals">Affiliated Hospitals</a>
-        <a href="/privacy.html" data-i18n="privacy">Privacy Policy</a>
-        <a href="/terms.html" data-i18n="terms">Terms</a>
+        <a href="/index.html#doctors" data-i18n="navDoctors">डॉक्टर</a>
+        <a href="/hospitals.html" data-i18n="navHospitals">अस्पताल</a>
+        <a href="/privacy.html" data-i18n="privacy">गोपनीयता नीति</a>
+        <a href="/terms.html" data-i18n="terms">नियम</a>
       </nav>
-      <a class="footer-call" href="tel:+917838883008" data-i18n="callCareDesk">Call care desk</a>
+      <a class="footer-call" href="tel:+917838883008" data-i18n="callCareDesk">केयर डेस्क को कॉल करें</a>
     </footer>
     <script src="/hospitals.js"></script>
   </body>
