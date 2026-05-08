@@ -1056,8 +1056,13 @@ function doctorImageSrc(doctor) {
   return doctor.image?.trim() || DOCTOR_PLACEHOLDER_IMAGE;
 }
 
+function doctorImageClass(doctor, baseClass) {
+  const className = doctor.image?.trim() ? baseClass : `${baseClass} is-placeholder`;
+  return className.trim();
+}
+
 function doctorImageFallbackAttr() {
-  return `onerror="this.onerror=null;this.src='${DOCTOR_PLACEHOLDER_IMAGE}'"`;
+  return `onerror="this.onerror=null;this.src='${DOCTOR_PLACEHOLDER_IMAGE}';this.classList.add('is-placeholder')"`;
 }
 
 function fillSelect(select, values, placeholder) {
@@ -1223,7 +1228,7 @@ function doctorCard(doctor) {
   const displayDoctor = localizedDoctor(doctor);
   return `
     <article class="doctor-card">
-      <img class="doctor-photo" src="${doctorImageSrc(doctor)}" alt="${displayDoctor.displayName}" ${doctorImageFallbackAttr()} />
+      <img class="${doctorImageClass(doctor, "doctor-photo")}" src="${doctorImageSrc(doctor)}" alt="${displayDoctor.displayName}" ${doctorImageFallbackAttr()} />
       <div class="doctor-main">
         <div class="doctor-card-head">
           <h3>${displayDoctor.displayName}</h3>
@@ -1417,7 +1422,7 @@ function renderSavedDrawer() {
           const displayDoctor = localizedDoctor(doctor);
           return `
             <article class="saved-item">
-              <img src="${doctorImageSrc(doctor)}" alt="Portrait of ${doctor.name}" ${doctorImageFallbackAttr()} />
+              <img class="${doctorImageClass(doctor, "")}" src="${doctorImageSrc(doctor)}" alt="Portrait of ${doctor.name}" ${doctorImageFallbackAttr()} />
               <div>
                 <strong>${doctor.name}</strong>
                 <span>${displayDoctor.displaySpecialty} in ${doctor.city}</span>
@@ -1514,7 +1519,7 @@ function detailMarkup(doctor) {
       <button class="icon-button" type="button" data-close="doctorDetailModal" aria-label="Close doctor profile">x</button>
     </div>
     <div class="doctor-detail-grid">
-      <img class="doctor-detail-photo" src="${doctorImageSrc(doctor)}" alt="${displayDoctor.displayName}" ${doctorImageFallbackAttr()} />
+      <img class="${doctorImageClass(doctor, "doctor-detail-photo")}" src="${doctorImageSrc(doctor)}" alt="${displayDoctor.displayName}" ${doctorImageFallbackAttr()} />
       <div>
         <p class="specialty-line">${displayDoctor.displaySpecialty} ${t("inLocation")} ${doctor.city}, ${doctor.state}</p>
         ${doctor.verified ? `<p class="verified-profile-line">${t("verifiedProfile")}${doctor.registrationNumber ? ` - Reg. ${doctor.registrationNumber}` : ""}</p>` : ""}
