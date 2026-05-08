@@ -29,6 +29,17 @@ body {
   font-family: "Inter", Arial, sans-serif;
 }
 
+.emergency-strip {
+  position: sticky;
+  top: 0;
+  z-index: 110;
+  padding: 10px 18px;
+  color: #fff;
+  text-align: center;
+  font-weight: 800;
+  background: #b71c1c;
+}
+
 main {
   display: flex;
   flex-direction: column;
@@ -48,7 +59,7 @@ textarea {
 
 .topbar {
   position: sticky;
-  top: 0;
+  top: 40px;
   z-index: 100;
   display: flex;
   align-items: center;
@@ -107,6 +118,21 @@ textarea {
   font-weight: 700;
 }
 
+.footer-utility {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.footer-emergency {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.footer-emergency a {
+  color: var(--mint-dark);
+}
+
 .brand {
   flex: 0 0 auto;
   gap: 10px;
@@ -120,6 +146,8 @@ textarea {
   height: 56px;
   max-width: min(360px, 50vw);
   object-fit: contain;
+  transform: scale(1.4);
+  transform-origin: left center;
 }
 
 .nav-links {
@@ -326,27 +354,28 @@ textarea {
   position: relative;
   overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(260px, 0.85fr) minmax(320px, 1.15fr);
-  gap: clamp(24px, 4vw, 48px);
-  align-items: end;
-  padding: clamp(34px, 6vw, 72px) clamp(18px, 5vw, 64px) 28px;
+  grid-template-columns: minmax(250px, 0.82fr) minmax(360px, 1.08fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+  min-height: clamp(520px, 68vh, 680px);
+  padding: clamp(34px, 5vw, 58px) clamp(20px, 5vw, 68px) 34px;
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.82) 48%, rgba(255, 255, 255, 0.36) 100%),
+    linear-gradient(100deg, rgba(248, 251, 250, 0.98) 0%, rgba(248, 251, 250, 0.95) 34%, rgba(248, 251, 250, 0.78) 62%, rgba(248, 251, 250, 0.52) 100%),
     url("https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1800&q=80") center / cover;
 }
 
 .search-copy {
   position: relative;
   z-index: 1;
-  max-width: 650px;
+  max-width: 460px;
 }
 
 .eyebrow {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   color: var(--mint-dark);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -365,17 +394,29 @@ h1 {
   max-width: 11ch;
 }
 
+.search-copy h1 {
+  margin-bottom: 18px;
+  font-size: clamp(1.8rem, 3.2vw, 2.95rem);
+  line-height: 1.08;
+  max-width: 10.8ch;
+}
+
+.hospital-hero .search-copy h1 {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  max-width: 11.8ch;
+}
+
 .search-copy p:last-child {
-  max-width: 58ch;
+  max-width: 40ch;
   color: var(--muted);
-  font-size: 1.04rem;
+  font-size: 0.95rem;
   line-height: 1.7;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   margin-top: 22px;
 }
 
@@ -416,16 +457,7 @@ h1 {
 }
 
 .quick-searches {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  grid-column: 2;
-  margin-top: 14px;
-  color: var(--muted);
-  font-weight: 800;
+  display: none;
 }
 
 .quick-searches button,
@@ -508,9 +540,11 @@ h1 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-top: 0;
-  padding: 18px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: var(--shadow);
+  padding: clamp(18px, 2.2vw, 24px);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(217, 227, 223, 0.9);
+  box-shadow: 0 18px 34px rgba(23, 32, 29, 0.08);
+  backdrop-filter: blur(12px);
 }
 
 .hero-wizard-copy,
@@ -523,13 +557,15 @@ h1 {
 }
 
 .hero-wizard-copy h2 {
-  margin-bottom: 8px;
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  margin-bottom: 10px;
+  font-size: clamp(1.22rem, 1.8vw, 1.7rem);
+  line-height: 1.15;
 }
 
 .hero-wizard-copy p:last-child {
   margin-bottom: 0;
   color: var(--muted);
+  font-size: 0.92rem;
   line-height: 1.6;
 }
 
@@ -614,6 +650,102 @@ textarea {
 .symptom-section,
 .faq-section {
   padding: clamp(44px, 7vw, 84px) clamp(18px, 5vw, 64px);
+}
+
+.mission-steps,
+.impact-section,
+.eligibility-section,
+.testimonials-section,
+.join-network-section {
+  padding: clamp(44px, 7vw, 84px) clamp(18px, 5vw, 64px);
+}
+
+.mission-steps,
+.testimonials-section,
+.join-network-section {
+  background: #fff;
+}
+
+.impact-section {
+  background: linear-gradient(180deg, #edf9f5 0%, #ffffff 100%);
+}
+
+.eligibility-section {
+  background: var(--wash);
+}
+
+.mission-step-grid,
+.impact-grid,
+.testimonial-grid {
+  margin-top: 28px;
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.impact-grid article,
+.testimonial-grid article {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.impact-grid strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--mint-dark);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+}
+
+.impact-grid span,
+.testimonial-grid p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.testimonial-grid strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+
+.eligibility-card {
+  max-width: 920px;
+  padding: 28px;
+  background: #fffbe9;
+  border: 1px solid #f0d689;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.eligibility-card h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.eligibility-card p:last-child {
+  margin-bottom: 0;
+  color: #5b4c1e;
+  line-height: 1.7;
+}
+
+.join-network-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
 }
 
 .feature-band {
@@ -1207,7 +1339,7 @@ output {
 
 .hospital-hero {
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.72)),
+    linear-gradient(100deg, rgba(248, 251, 250, 0.98) 0%, rgba(248, 251, 250, 0.95) 34%, rgba(248, 251, 250, 0.8) 60%, rgba(248, 251, 250, 0.56) 100%),
     url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1800&q=80") center / cover;
 }
 
@@ -2615,6 +2747,11 @@ output {
     grid-template-columns: 1fr;
   }
 
+  .impact-grid,
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
   .trust-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2893,11 +3030,17 @@ output {
     font-size: 0.9rem;
   }
 
+  .emergency-strip {
+    padding: 10px 12px;
+    font-size: 0.88rem;
+  }
+
   .search-panel {
-    gap: 16px;
-    padding: 18px 14px 12px;
+    min-height: 0;
+    gap: 18px;
+    padding: 20px 14px 18px;
     background:
-      linear-gradient(90deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.86)),
+      linear-gradient(100deg, rgba(248, 251, 250, 0.98), rgba(248, 251, 250, 0.9)),
       url("https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80") center / cover;
   }
 
@@ -2908,16 +3051,27 @@ output {
     line-height: 1;
   }
 
+  .search-copy h1 {
+    margin-bottom: 14px;
+    font-size: clamp(1.75rem, 7vw, 2.35rem);
+    line-height: 1.08;
+    max-width: 10.5ch;
+  }
+
+  .hospital-hero .search-copy h1 {
+    max-width: 11.2ch;
+  }
+
   .search-copy p:last-child {
-    font-size: 0.94rem;
-    line-height: 1.5;
+    font-size: 0.92rem;
+    line-height: 1.58;
   }
 
   .hero-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-top: 16px;
+    margin-top: 18px;
   }
 
   .hero-actions .primary-link,
@@ -2937,17 +3091,6 @@ output {
     min-height: 42px;
   }
 
-  .quick-searches {
-    gap: 6px;
-    margin-top: 10px;
-    font-size: 0.9rem;
-  }
-
-  .quick-searches button {
-    min-height: 34px;
-    padding: 0 9px;
-  }
-
   .wizard-section,
   .feature-band,
   .specialty-showcase,
@@ -2955,7 +3098,12 @@ output {
   .trust-cards,
   .browse-section,
   .symptom-section,
-  .faq-section {
+  .faq-section,
+  .mission-steps,
+  .impact-section,
+  .eligibility-section,
+  .testimonials-section,
+  .join-network-section {
     padding: 28px 14px;
   }
 
@@ -2986,6 +3134,8 @@ output {
   .steps,
   .specialty-grid,
   .trust-card-grid,
+  .impact-grid,
+  .testimonial-grid,
   .symptom-grid,
   .faq-grid {
     gap: 10px;
@@ -3072,6 +3222,10 @@ output {
     grid-template-columns: 1fr;
     gap: 14px;
     padding: 24px 14px 88px;
+  }
+
+  .footer-utility {
+    justify-items: stretch;
   }
 
   .site-footer nav {
@@ -3222,6 +3376,7 @@ output {
   .topbar .brand-logo {
     height: 46px !important;
     max-width: min(300px, 68vw) !important;
+    transform: scale(1.28) !important;
   }
 
   .topbar .nav-links {

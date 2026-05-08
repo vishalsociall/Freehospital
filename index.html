@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>डॉक्टर खोजें | Freehospitals</title>
+    <title>मुफ्त डॉक्टर और अस्पताल खोजें | Freehospitals</title>
     <meta
       name="description"
-      content="भारत भर में सत्यापित डॉक्टर खोजें। विशेषता, राज्य, शहर, अस्पताल या क्लिनिक और उपलब्ध समय के आधार पर सही डॉक्टर चुनें।"
+      content="Freehospitals पर मुफ्त डॉक्टर और अस्पताल खोजें। गरीब और जरूरतमंद मरीजों के लिए मुफ्त OPD, मुफ्त ऑपरेशन और मुफ्त भर्ती की सुविधा। पूरे भारत में उपलब्ध।"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,6 +18,9 @@
     <link rel="icon" href="assets/favicon.png" type="image/png" />
   </head>
   <body>
+    <div class="emergency-strip">
+      <span class="emergency-strip-text">आपातकाल है? तुरंत 108 डायल करें | 112 इमरजेंसी सहायता</span>
+    </div>
     <header class="topbar">
       <a class="brand" href="#" aria-label="Freehospitals home">
         <img class="brand-logo" src="assets/freehospitals-logo.png" alt="Freehospitals" />
@@ -41,10 +44,10 @@
     <main>
       <section class="search-panel" aria-labelledby="page-title">
         <div class="search-copy">
-          <p class="eyebrow">सही डॉक्टर जल्दी खोजें</p>
-          <h1 id="page-title">अपने पास भरोसेमंद डॉक्टर ढूंढें।</h1>
+          <p class="eyebrow">मुफ्त इलाज के लिए सही मदद खोजें</p>
+          <h1 id="page-title">गरीब हैं, इलाज नहीं करा पा रहे? यहां मिलेंगे मुफ्त डॉक्टर और अस्पताल।</h1>
           <p>
-            विशेषता, अनुभव, मरीजों की रेटिंग, भाषा और उपलब्ध समय के आधार पर सही डॉक्टर चुनें।
+            हमारे नेटवर्क में वे डॉक्टर और अस्पताल हैं जो जरूरतमंद मरीजों को मुफ्त जांच, मुफ्त इलाज और मुफ्त ऑपरेशन देते हैं। कोई फीस नहीं, कोई छिपा शुल्क नहीं।
           </p>
           <div class="hero-actions">
             <a class="primary-link" href="#doctors">डॉक्टर खोजें</a>
@@ -162,10 +165,65 @@
         </form>
         <div class="quick-searches" aria-label="Popular searches">
           <span>लोकप्रिय खोज:</span>
-          <button type="button" data-quick-specialty="Cardiologist" data-quick-state="Delhi" data-quick-city="New Delhi">दिल्ली में कार्डियोलॉजिस्ट</button>
-          <button type="button" data-quick-specialty="Dermatologist" data-quick-state="Maharashtra" data-quick-city="Mumbai">मुंबई में त्वचा रोग विशेषज्ञ</button>
-          <button type="button" data-quick-specialty="Gynecologist" data-quick-state="Uttar Pradesh" data-quick-city="Noida">नोएडा में स्त्री रोग विशेषज्ञ</button>
-          <button type="button" data-quick-specialty="Orthopedic Surgeon" data-quick-state="Haryana" data-quick-city="Gurugram">गुरुग्राम में ऑर्थोपेडिक डॉक्टर</button>
+          <button type="button" data-quick-specialty="Cardiologist" data-quick-state="Delhi" data-quick-city="New Delhi">दिल्ली में मुफ्त हृदय रोग विशेषज्ञ</button>
+          <button type="button" data-quick-specialty="Dermatologist" data-quick-state="Maharashtra" data-quick-city="Mumbai">मुंबई में मुफ्त त्वचा उपचार</button>
+          <button type="button" data-quick-specialty="Gynecologist" data-quick-state="Uttar Pradesh" data-quick-city="Noida">नोएडा में मुफ्त महिला डॉक्टर</button>
+          <button type="button" data-quick-specialty="Orthopedic Surgeon" data-quick-state="Haryana" data-quick-city="Gurugram">मुफ्त हड्डी रोग विशेषज्ञ</button>
+        </div>
+      </section>
+
+      <section class="mission-steps" id="how-it-works" aria-labelledby="how-it-works-title">
+        <div class="section-copy">
+          <p class="eyebrow">सेवा कैसे काम करती है</p>
+          <h2 id="how-it-works-title">मदद पाने का आसान तरीका</h2>
+          <p>कम पढ़े-लिखे या पहली बार इंटरनेट इस्तेमाल करने वाले मरीज भी कुछ आसान कदमों में मदद मांग सकते हैं।</p>
+        </div>
+        <div class="steps mission-step-grid">
+          <article>
+            <span>1</span>
+            <h3 id="missionStep1Title">अपनी बीमारी और शहर बताएं</h3>
+            <p id="missionStep1Copy">फॉर्म में अपनी परेशानी, शहर और मोबाइल नंबर भरें ताकि हमारी टीम आपकी जरूरत समझ सके।</p>
+          </article>
+          <article>
+            <span>2</span>
+            <h3 id="missionStep2Title">हम सही मुफ्त डॉक्टर या अस्पताल ढूंढेंगे</h3>
+            <p id="missionStep2Copy">हम उपलब्ध नेटवर्क में ऐसे डॉक्टर और अस्पताल खोजते हैं जो जरूरतमंद मरीजों को मुफ्त सुविधा देने के लिए तैयार हैं।</p>
+          </article>
+          <article>
+            <span>3</span>
+            <h3 id="missionStep3Title">केयर डेस्क आपसे संपर्क करेगा</h3>
+            <p id="missionStep3Copy">हमारी केयर डेस्क टीम आपसे संपर्क करके आगे की प्रक्रिया, समय और जरूरी जानकारी साझा करेगी।</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="impact-section" aria-labelledby="impact-title">
+        <div class="section-copy">
+          <p class="eyebrow">विश्वास के संकेत</p>
+          <h2 id="impact-title">हमारा नेटवर्क बढ़ रहा है</h2>
+          <p>ये आंकड़े साइट पर उपलब्ध मौजूदा डॉक्टर, अस्पताल और शहरों की संख्या के आधार पर दिखाए जा रहे हैं।</p>
+        </div>
+        <div class="impact-grid">
+          <article>
+            <strong id="impactDoctorsCount">0+</strong>
+            <span id="impactDoctorsLabel">मुफ्त डॉक्टर</span>
+          </article>
+          <article>
+            <strong id="impactHospitalsCount">0+</strong>
+            <span id="impactHospitalsLabel">मुफ्त अस्पताल</span>
+          </article>
+          <article>
+            <strong id="impactCitiesCount">0+</strong>
+            <span id="impactCitiesLabel">शहरों में उपलब्ध</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="eligibility-section" aria-labelledby="eligibility-title">
+        <div class="eligibility-card">
+          <p class="eyebrow">कौन इस सेवा का लाभ ले सकता है?</p>
+          <h2 id="eligibility-title">यह सेवा उन लोगों के लिए है जो इलाज का खर्च नहीं उठा सकते।</h2>
+          <p id="eligibilityCopy">संपर्क करने के लिए किसी आय प्रमाण की जरूरत नहीं है। पहले हमसे जुड़ें, फिर केयर डेस्क बताएगा कि किसी अस्पताल को BPL कार्ड, आधार या अन्य दस्तावेज चाहिए या नहीं।</p>
         </div>
       </section>
 
@@ -253,21 +311,63 @@
         </div>
         <div class="faq-grid">
           <details open>
-            <summary>क्या संपर्क अनुरोध मुफ्त है?</summary>
-            <p>हां। अनुरोध भेजना पूरी तरह मुफ्त है। इलाज या परामर्श से जुड़ी शर्तें डॉक्टर या अस्पताल बताएंगे।</p>
+            <summary>क्या यहां इलाज सच में मुफ्त है?</summary>
+            <p>हां। Freehospitals पर सूचीबद्ध डॉक्टर और अस्पताल जरूरतमंद मरीजों को मुफ्त OPD, मुफ्त जांच और मुफ्त इलाज देने के लिए तैयार हैं। हम किसी मरीज से कोई फीस नहीं लेते।</p>
           </details>
           <details>
             <summary>क्या मैं अस्पताल से जुड़े डॉक्टर खोज सकता हूं?</summary>
             <p>हां। अस्पताल या क्लिनिक के नाम से खोजकर आप अस्पताल से जुड़े डॉक्टर और निजी क्लिनिक दोनों देख सकते हैं।</p>
           </details>
           <details>
+            <summary>मैं इस सुविधा का लाभ कैसे उठा सकता हूं?</summary>
+            <p>अपना नाम, शहर और परेशानी भरें। हमारी केयर डेस्क टीम आपसे संपर्क करके सही डॉक्टर या अस्पताल से जोड़ देगी।</p>
+          </details>
+          <details>
+            <summary>क्या मुझे कोई कागज या प्रमाण देना होगा?</summary>
+            <p>अधिकतर मामलों में नहीं। कुछ अस्पताल BPL कार्ड या आधार मांग सकते हैं। केयर डेस्क टीम आपको पहले ही जानकारी दे देगी।</p>
+          </details>
+          <details>
             <summary>आपात स्थिति में क्या करना चाहिए?</summary>
-            <p>ऐसी स्थिति में तुरंत नजदीकी अस्पताल जाएं या स्थानीय आपातकालीन सेवाओं से संपर्क करें। यह वेबसाइट खोज और संपर्क सहायता के लिए है।</p>
+            <p>तुरंत 108 डायल करें या 112 पर सहायता लें। नजदीकी सरकारी अस्पताल जाएं। यह वेबसाइट इमरजेंसी सेवा नहीं है।</p>
           </details>
           <details>
             <summary>अनुरोध भेजने के बाद क्या होगा?</summary>
-            <p>आपका अनुरोध हमारी टीम तक पहुंच जाएगा। इसके बाद केयर डेस्क आपसे संपर्क करके सही डॉक्टर से जोड़ने में मदद करेगा।</p>
+            <p>आपका अनुरोध हमारी टीम तक पहुंच जाएगा। इसके बाद केयर डेस्क आपसे संपर्क करके सही डॉक्टर या अस्पताल से जोड़ने में मदद करेगा।</p>
           </details>
+        </div>
+      </section>
+
+      <section class="testimonials-section" aria-labelledby="testimonials-title">
+        <div class="section-copy">
+          <p class="eyebrow">मरीजों का भरोसा</p>
+          <h2 id="testimonials-title">मरीजों की कहानियां</h2>
+          <p id="testimonialsCopy">मरीजों की अनुमति मिलने के बाद यहां उनकी वास्तविक कहानियां जोड़ी जाएंगी। फिलहाल यह अनुभाग भविष्य के भरोसेमंद अनुभवों के लिए तैयार रखा गया है।</p>
+        </div>
+        <div class="testimonial-grid">
+          <article>
+            <strong>दिल्ली - हृदय रोग सहायता</strong>
+            <p>मरीज की अनुमति के बाद यहां वास्तविक अनुभव साझा किया जाएगा।</p>
+          </article>
+          <article>
+            <strong>मुंबई - त्वचा उपचार सहायता</strong>
+            <p>सहमति मिलते ही यहां इलाज से जुड़ा छोटा अनुभव और शहर का उल्लेख जोड़ा जाएगा।</p>
+          </article>
+          <article>
+            <strong>नोएडा - महिला स्वास्थ्य सहायता</strong>
+            <p>आने वाले समय में यहां मरीज की संक्षिप्त कहानी और मिली मदद की जानकारी दिखाई जाएगी।</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="join-network-section" aria-labelledby="join-network-title">
+        <div class="section-copy">
+          <p class="eyebrow">नेटवर्क से जुड़ें</p>
+          <h2 id="join-network-title">क्या आप मुफ्त सेवाएं देना चाहते हैं? हमसे जुड़ें।</h2>
+          <p id="joinNetworkCopy">डॉक्टर, क्लिनिक और अस्पताल अपने नेटवर्क को बढ़ाने और जरूरतमंद मरीजों तक पहुंचने के लिए Freehospitals से जुड़ सकते हैं।</p>
+        </div>
+        <div class="join-network-actions">
+          <a class="primary-link" id="joinNetworkLink" href="mailto:freehospitalindia@gmail.com?subject=Join%20Freehospitals%20Network">ईमेल से जुड़ें</a>
+          <a class="secondary-link" href="tel:+917838883008">केयर डेस्क से बात करें</a>
         </div>
       </section>
     </main>
@@ -275,7 +375,7 @@
     <footer class="site-footer">
       <div class="footer-brand">
         <strong>Freehospitals</strong>
-        <span>Freehospitals मरीजों को डॉक्टर खोजने और संपर्क अनुरोध भेजने में मदद करता है।</span>
+        <span>Freehospitals - जरूरतमंद मरीजों को मुफ्त डॉक्टर और मुफ्त अस्पताल से जोड़ने का मिशन। पूरी तरह मुफ्त। कोई शुल्क नहीं।</span>
       </div>
       <nav aria-label="Footer navigation">
         <a href="#doctors">डॉक्टर</a>
@@ -284,7 +384,10 @@
         <a href="privacy.html">गोपनीयता नीति</a>
         <a href="terms.html">नियम</a>
       </nav>
-      <a class="footer-call" href="tel:+917838883008">केयर डेस्क को कॉल करें</a>
+      <div class="footer-utility">
+        <a class="footer-call" href="tel:+917838883008">केयर डेस्क को कॉल करें</a>
+        <span class="footer-emergency">आपातकाल में कॉल करें: <a href="tel:108">108</a> | <a href="tel:112">112</a></span>
+      </div>
     </footer>
 
     <dialog class="modal" id="authModal">
@@ -333,10 +436,6 @@
           अपनी जानकारी साझा करें। आपका अनुरोध केयर डेस्क तक पहुंच जाएगा और हमारी टीम आपसे संपर्क करेगी।
         </p>
         <input id="selectedDoctorId" name="doctorId" type="hidden" />
-        <label class="hidden-field" for="website">
-          <span>Website</span>
-          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
-        </label>
         <label class="field" for="patientName">
           <span>मरीज का नाम</span>
           <input id="patientName" name="patientName" type="text" placeholder="मरीज का पूरा नाम" required />
@@ -345,9 +444,13 @@
           <span>मोबाइल नंबर</span>
           <input id="patientPhone" name="patientPhone" type="tel" placeholder="10 अंकों का मोबाइल नंबर" pattern="^(\+91|91|0)?[6-9][0-9]{9}$" required />
         </label>
+        <label class="field" for="patientWhatsapp">
+          <span>WhatsApp नंबर</span>
+          <input id="patientWhatsapp" name="patientWhatsapp" type="tel" placeholder="मोबाइल नंबर जैसा ही हो तो खाली छोड़ें" pattern="^(\+91|91|0)?[6-9][0-9]{9}$" />
+        </label>
         <label class="field" for="patientEmail">
-          <span>ईमेल</span>
-          <input id="patientEmail" name="patientEmail" type="email" placeholder="you@example.com" required />
+          <span>ईमेल (वैकल्पिक)</span>
+          <input id="patientEmail" name="patientEmail" type="email" placeholder="you@example.com" />
         </label>
         <label class="field" for="patientCity">
           <span>शहर</span>

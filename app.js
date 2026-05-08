@@ -584,6 +584,21 @@ Object.assign(translations.hi, {
   faqEmergencyAnswer: "\u0924\u0941\u0930\u0902\u0924 \u0906\u092a\u093e\u0924\u0915\u093e\u0932\u0940\u0928 \u0938\u0947\u0935\u093e \u0915\u094b \u0915\u0949\u0932 \u0915\u0930\u0947\u0902\u0964 \u092f\u0939 \u0935\u0947\u092c\u0938\u093e\u0907\u091f \u0916\u094b\u091c \u0914\u0930 \u0938\u0902\u092a\u0930\u094d\u0915 \u0938\u0939\u093e\u092f\u0924\u093e \u0915\u0947 \u0932\u093f\u090f \u0939\u0948\u0964",
   faqWhatsappQuestion: "\u0915\u094d\u092f\u093e \u092e\u0948\u0902 WhatsApp \u0915\u093e \u0909\u092a\u092f\u094b\u0917 \u0915\u0930 \u0938\u0915\u0924\u093e \u0939\u0942\u0902?",
   faqWhatsappAnswer: "\u0939\u093e\u0902\u0964 \u0921\u0949\u0915\u094d\u091f\u0930 \u0915\u093e\u0930\u094d\u0921 \u0914\u0930 \u092a\u094d\u0930\u094b\u092b\u093e\u0907\u0932 \u092e\u0947\u0902 WhatsApp \u0914\u0930 \u0915\u0949\u0932 \u0935\u093f\u0915\u0932\u094d\u092a \u0939\u0948\u0902\u0964",
+  savingRequest: "\u0905\u0928\u0941\u0930\u094b\u0927 \u0938\u0947\u0935 \u0939\u094b \u0930\u0939\u093e \u0939\u0948...",
+  requestSaved: "\u0905\u0928\u0941\u0930\u094b\u0927 \u0938\u092b\u0932\u0924\u093e \u0938\u0947 \u092d\u0947\u091c \u0926\u093f\u092f\u093e \u0917\u092f\u093e\u0964 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u091f\u0940\u092e \u091c\u0932\u094d\u0926 \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0947\u0917\u0940\u0964",
+  submitOnce: "\u090f\u0915 \u092c\u093e\u0930 \u0905\u0928\u0941\u0930\u094b\u0927 \u092d\u0947\u091c\u0947\u0902, \u0939\u092e\u093e\u0930\u0940 \u091f\u0940\u092e \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0947\u0917\u0940\u0964",
+  callDesk: "\u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u0915\u094b \u0915\u0949\u0932 \u0915\u0930\u0947\u0902",
+  faqEyebrow: "\u0938\u093e\u092e\u093e\u0928\u094d\u092f \u092a\u094d\u0930\u0936\u094d\u0928",
+  faqTitle: "\u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0928\u0947 \u0938\u0947 \u092a\u0939\u0932\u0947 \u091c\u0930\u0942\u0930\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940\u0964",
+});
+
+Object.assign(translations.en, {
+  savingRequest: "Saving your request...",
+  requestSaved: "Your request was sent successfully. The care desk team will contact you soon.",
+  submitOnce: "Submit the request once and our team will contact you.",
+  callDesk: "Call care desk",
+  faqEyebrow: "Common questions",
+  faqTitle: "Important information before you contact us.",
 });
 
 Object.assign(translations.gu, {
@@ -1472,7 +1487,7 @@ function openContactForm(doctor, source = "Doctor listing contact form") {
   emailButton?.setAttribute("hidden", "");
   emailButton?.removeAttribute("href");
   successCard.hidden = true;
-  contactForm.website.value = "";
+  contactForm.patientWhatsapp.value = "";
 
   if (listingState.user) {
     contactForm.patientName.value = listingState.user.name || "";
@@ -1581,6 +1596,7 @@ function contactEmailUrl(doctor, formData) {
     `Doctor location: ${doctor.city}, ${doctor.state}`,
     `Patient name: ${formData.get("patientName")}`,
     `Patient phone: ${formData.get("patientPhone")}`,
+    `Patient WhatsApp: ${formData.get("patientWhatsapp") || formData.get("patientPhone")}`,
     `Patient email: ${formData.get("patientEmail")}`,
     `Patient city: ${formData.get("patientCity")}`,
     `Patient age: ${formData.get("patientAge") || "Not provided"}`,
@@ -1604,6 +1620,11 @@ function setPlaceholder(selector, value) {
   if (element) element.placeholder = value;
 }
 
+function setHtml(selector, value) {
+  const element = document.querySelector(selector);
+  if (element) element.innerHTML = value;
+}
+
 function setFieldLabel(fieldSelector, value) {
   const field = document.querySelector(fieldSelector);
   const label = field?.closest(".field");
@@ -1614,6 +1635,17 @@ function setFieldLabel(fieldSelector, value) {
 function setOptionText(selector, index, value) {
   const element = document.querySelector(selector);
   if (element?.options[index]) element.options[index].textContent = value;
+}
+
+function renderImpactStats() {
+  const cities = new Set(
+    [...doctors.map((doctor) => doctor.city), ...hospitals.map((hospital) => hospital.city)]
+      .filter(Boolean)
+      .map((value) => String(value).trim()),
+  );
+  setText("#impactDoctorsCount", `${doctors.length}+`);
+  setText("#impactHospitalsCount", `${hospitals.length}+`);
+  setText("#impactCitiesCount", `${cities.size}+`);
 }
 
 function applyTranslations() {
@@ -1627,15 +1659,36 @@ function applyTranslations() {
   languageSelect.querySelector('option[value="hi"]').textContent = "\u0939\u093f\u0902\u0926\u0940";
   languageSelect.querySelector('option[value="en"]').textContent = "English";
   languageSelect.value = currentLanguage;
-  document.title = currentLanguage === "en" ? "Find Doctors | Freehospitals" : "\u0921\u0949\u0915\u094d\u091f\u0930 \u0916\u094b\u091c\u0947\u0902 | Freehospitals";
+  document.title = currentLanguage === "en" ? "Find Free Doctors and Hospitals | Freehospitals" : "\u092e\u0941\u092b\u094d\u0924 \u0921\u0949\u0915\u094d\u091f\u0930 \u0914\u0930 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0916\u094b\u091c\u0947\u0902 | Freehospitals";
 
   setText(".language-switcher span", t("language"));
   setText('.nav-links [data-nav="doctors"]', t("navDoctors"));
   setText('.nav-links [data-nav="hospitals"]', t("navHospitals"));
   if (openAuth) openAuth.dataset.shortLabel = t("loginShort");
-  setText(".search-copy .eyebrow", t("heroEyebrow"));
-  setText("#page-title", t("heroTitle"));
-  setText(".search-copy > p:not(.eyebrow)", t("heroCopy"));
+  setText(
+    ".emergency-strip-text",
+    currentLanguage === "hi"
+      ? "\u0906\u092a\u093e\u0924\u0915\u093e\u0932 \u0939\u0948? \u0924\u0941\u0930\u0902\u0924 108 \u0921\u093e\u092f\u0932 \u0915\u0930\u0947\u0902 | 112 \u0907\u092e\u0930\u091c\u0947\u0902\u0938\u0940 \u0938\u0939\u093e\u092f\u0924\u093e"
+      : "Emergency? Dial 108 now | 112 emergency support"
+  );
+  setText(
+    ".search-copy .eyebrow",
+    currentLanguage === "hi"
+      ? "\u092e\u0941\u092b\u094d\u0924 \u0907\u0932\u093e\u091c \u0915\u0947 \u0932\u093f\u090f \u0938\u0939\u0940 \u092e\u0926\u0926 \u0916\u094b\u091c\u0947\u0902"
+      : "Find help for free treatment"
+  );
+  setText(
+    "#page-title",
+    currentLanguage === "hi"
+      ? "\u0917\u0930\u0940\u092c \u0939\u0948\u0902, \u0907\u0932\u093e\u091c \u0928\u0939\u0940\u0902 \u0915\u0930\u093e \u092a\u093e \u0930\u0939\u0947? \u092f\u0939\u093e\u0902 \u092e\u093f\u0932\u0947\u0902\u0917\u0947 \u092e\u0941\u092b\u094d\u0924 \u0921\u0949\u0915\u094d\u091f\u0930 \u0914\u0930 \u0905\u0938\u094d\u092a\u0924\u093e\u0932\u0964"
+      : "Cannot afford treatment? Find free doctors and hospitals here."
+  );
+  setText(
+    ".search-copy > p:not(.eyebrow)",
+    currentLanguage === "hi"
+      ? "\u0939\u092e\u093e\u0930\u0947 \u0928\u0947\u091f\u0935\u0930\u094d\u0915 \u092e\u0947\u0902 \u0935\u0947 \u0921\u0949\u0915\u094d\u091f\u0930 \u0914\u0930 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0939\u0948\u0902 \u091c\u094b \u091c\u0930\u0942\u0930\u0924\u092e\u0902\u0926 \u092e\u0930\u0940\u091c\u094b\u0902 \u0915\u094b \u092e\u0941\u092b\u094d\u0924 \u091c\u093e\u0902\u091a, \u092e\u0941\u092b\u094d\u0924 \u0907\u0932\u093e\u091c \u0914\u0930 \u092e\u0941\u092b\u094d\u0924 \u0911\u092a\u0930\u0947\u0936\u0928 \u0926\u0947\u0924\u0947 \u0939\u0948\u0902\u0964 \u0915\u094b\u0908 \u092b\u0940\u0938 \u0928\u0939\u0940\u0902, \u0915\u094b\u0908 \u091b\u093f\u092a\u093e \u0936\u0941\u0932\u094d\u0915 \u0928\u0939\u0940\u0902\u0964"
+      : "Our network includes doctors and hospitals who help underprivileged patients with free OPD, free treatment, and free surgeries. No fees and no hidden charges."
+  );
   setText('.hero-actions a[href="#doctors"]', t("findDoctor"));
   setText('.hero-actions a[href="#faq"]', currentLanguage === "hi" ? "\u0938\u093e\u092e\u093e\u0928\u094d\u092f \u092a\u094d\u0930\u0936\u094d\u0928" : "Common questions");
   setText('label[for="searchInput"] span', t("searchLabel"));
@@ -1647,8 +1700,21 @@ function applyTranslations() {
   setText('label[for="hospitalFilter"] span', t("hospitalClinic"));
   setPlaceholder("#hospitalFilter", t("hospitalPlaceholder"));
   setText(".quick-searches span", t("popular"));
-  document.querySelectorAll("[data-quick-specialty]").forEach((button) => {
-    button.textContent = `${translateTerm(button.dataset.quickSpecialty)} ${t("inLocation")} ${button.dataset.quickCity}`;
+  const quickSearchLabels = currentLanguage === "hi"
+    ? [
+        "\u0926\u093f\u0932\u094d\u0932\u0940 \u092e\u0947\u0902 \u092e\u0941\u092b\u094d\u0924 \u0939\u0943\u0926\u092f \u0930\u094b\u0917 \u0935\u093f\u0936\u0947\u0937\u091c\u094d\u091e",
+        "\u092e\u0941\u0902\u092c\u0908 \u092e\u0947\u0902 \u092e\u0941\u092b\u094d\u0924 \u0924\u094d\u0935\u091a\u093e \u0909\u092a\u091a\u093e\u0930",
+        "\u0928\u094b\u090f\u0921\u093e \u092e\u0947\u0902 \u092e\u0941\u092b\u094d\u0924 \u092e\u0939\u093f\u0932\u093e \u0921\u0949\u0915\u094d\u091f\u0930",
+        "\u092e\u0941\u092b\u094d\u0924 \u0939\u0921\u094d\u0921\u0940 \u0930\u094b\u0917 \u0935\u093f\u0936\u0947\u0937\u091c\u094d\u091e",
+      ]
+    : [
+        "Free heart specialist in Delhi",
+        "Free skin treatment in Mumbai",
+        "Free women's doctor in Noida",
+        "Free bone specialist in Gurugram",
+      ];
+  document.querySelectorAll("[data-quick-specialty]").forEach((button, index) => {
+    button.textContent = quickSearchLabels[index] || button.textContent;
   });
   setText("#symptoms .eyebrow", t("symptomEyebrow"));
   setText("#symptom-title", t("symptomTitle"));
@@ -1728,26 +1794,74 @@ function applyTranslations() {
   setText(".empty-actions .call-button", t("callDesk"));
   setText(".faq-section .eyebrow", t("faqEyebrow"));
   setText("#faq-title", t("faqTitle"));
-  setText(".faq-grid details:nth-child(1) summary", t("faqFreeQuestion"));
-  setText(".faq-grid details:nth-child(1) p", t("faqFreeAnswer"));
-  setText(".faq-grid details:nth-child(2) summary", t("faqHospitalQuestion"));
-  setText(".faq-grid details:nth-child(2) p", t("faqHospitalAnswer"));
-  setText(".faq-grid details:nth-child(3) summary", t("faqEmergencyQuestion"));
-  setText(".faq-grid details:nth-child(3) p", t("faqEmergencyAnswer"));
-  setText(".faq-grid details:nth-child(4) summary", t("faqWhatsappQuestion"));
-  setText(".faq-grid details:nth-child(4) p", t("faqWhatsappAnswer"));
-  setText(".site-footer span", t("footerText"));
+  const faqLabels = currentLanguage === "hi"
+    ? [
+        [
+          "\u0915\u094d\u092f\u093e \u092f\u0939\u093e\u0902 \u0907\u0932\u093e\u091c \u0938\u091a \u092e\u0947\u0902 \u092e\u0941\u092b\u094d\u0924 \u0939\u0948?",
+          "\u0939\u093e\u0902\u0964 Freehospitals \u092a\u0930 \u0938\u0942\u091a\u0940\u092c\u0926\u094d\u0927 \u0921\u0949\u0915\u094d\u091f\u0930 \u0914\u0930 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u091c\u0930\u0942\u0930\u0924\u092e\u0902\u0926 \u092e\u0930\u0940\u091c\u094b\u0902 \u0915\u094b \u092e\u0941\u092b\u094d\u0924 OPD, \u092e\u0941\u092b\u094d\u0924 \u091c\u093e\u0902\u091a \u0914\u0930 \u092e\u0941\u092b\u094d\u0924 \u0907\u0932\u093e\u091c \u0926\u0947\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930 \u0939\u0948\u0902\u0964 \u0939\u092e \u0915\u093f\u0938\u0940 \u092e\u0930\u0940\u091c \u0938\u0947 \u0915\u094b\u0908 \u092b\u0940\u0938 \u0928\u0939\u0940\u0902 \u0932\u0947\u0924\u0947\u0964",
+        ],
+        [
+          "\u0915\u094d\u092f\u093e \u092e\u0948\u0902 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0938\u0947 \u091c\u0941\u0921\u093c\u0947 \u0921\u0949\u0915\u094d\u091f\u0930 \u0916\u094b\u091c \u0938\u0915\u0924\u093e \u0939\u0942\u0902?",
+          "\u0939\u093e\u0902\u0964 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u092f\u093e \u0915\u094d\u0932\u093f\u0928\u093f\u0915 \u0915\u0947 \u0928\u093e\u092e \u0938\u0947 \u0916\u094b\u091c\u0915\u0930 \u0906\u092a \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0938\u0947 \u091c\u0941\u0921\u093c\u0947 \u0921\u0949\u0915\u094d\u091f\u0930 \u0914\u0930 \u0928\u093f\u091c\u0940 \u0915\u094d\u0932\u093f\u0928\u093f\u0915 \u0926\u094b\u0928\u094b\u0902 \u0926\u0947\u0916 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964",
+        ],
+        [
+          "\u092e\u0948\u0902 \u0907\u0938 \u0938\u0941\u0935\u093f\u0927\u093e \u0915\u093e \u0932\u093e\u092d \u0915\u0948\u0938\u0947 \u0909\u0920\u093e \u0938\u0915\u0924\u093e \u0939\u0942\u0902?",
+          "\u0905\u092a\u0928\u093e \u0928\u093e\u092e, \u0936\u0939\u0930 \u0914\u0930 \u092a\u0930\u0947\u0936\u093e\u0928\u0940 \u092d\u0930\u0947\u0902\u0964 \u0939\u092e\u093e\u0930\u0940 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u091f\u0940\u092e \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0915\u0947 \u0938\u0939\u0940 \u0921\u0949\u0915\u094d\u091f\u0930 \u092f\u093e \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0938\u0947 \u091c\u094b\u0921\u093c \u0926\u0947\u0917\u0940\u0964",
+        ],
+        [
+          "\u0915\u094d\u092f\u093e \u092e\u0941\u091d\u0947 \u0915\u094b\u0908 \u0915\u093e\u0917\u091c \u092f\u093e \u092a\u094d\u0930\u092e\u093e\u0923 \u0926\u0947\u0928\u093e \u0939\u094b\u0917\u093e?",
+          "\u0905\u0927\u093f\u0915\u0924\u0930 \u092e\u093e\u092e\u0932\u094b\u0902 \u092e\u0947\u0902 \u0928\u0939\u0940\u0902\u0964 \u0915\u0941\u091b \u0905\u0938\u094d\u092a\u0924\u093e\u0932 BPL \u0915\u093e\u0930\u094d\u0921 \u092f\u093e \u0906\u0927\u093e\u0930 \u092e\u093e\u0902\u0917 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u091f\u0940\u092e \u0906\u092a\u0915\u094b \u092a\u0939\u0932\u0947 \u0939\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u0926\u0947 \u0926\u0947\u0917\u0940\u0964",
+        ],
+        [
+          "\u0906\u092a\u093e\u0924 \u0938\u094d\u0925\u093f\u0924\u093f \u092e\u0947\u0902 \u0915\u094d\u092f\u093e \u0915\u0930\u0928\u093e \u091a\u093e\u0939\u093f\u090f?",
+          "\u0924\u0941\u0930\u0902\u0924 108 \u0921\u093e\u092f\u0932 \u0915\u0930\u0947\u0902 \u092f\u093e 112 \u092a\u0930 \u0938\u0939\u093e\u092f\u0924\u093e \u0932\u0947\u0902\u0964 \u0928\u091c\u0926\u0940\u0915\u0940 \u0938\u0930\u0915\u093e\u0930\u0940 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u091c\u093e\u090f\u0902\u0964 \u092f\u0939 \u0935\u0947\u092c\u0938\u093e\u0907\u091f \u0907\u092e\u0930\u091c\u0947\u0902\u0938\u0940 \u0938\u0947\u0935\u093e \u0928\u0939\u0940\u0902 \u0939\u0948\u0964",
+        ],
+        [
+          "\u0905\u0928\u0941\u0930\u094b\u0927 \u092d\u0947\u091c\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0915\u094d\u092f\u093e \u0939\u094b\u0917\u093e?",
+          "\u0906\u092a\u0915\u093e \u0905\u0928\u0941\u0930\u094b\u0927 \u0939\u092e\u093e\u0930\u0940 \u091f\u0940\u092e \u0924\u0915 \u092a\u0939\u0941\u0902\u091a \u091c\u093e\u090f\u0917\u093e\u0964 \u0907\u0938\u0915\u0947 \u092c\u093e\u0926 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0915\u0947 \u0938\u0939\u0940 \u0921\u0949\u0915\u094d\u091f\u0930 \u092f\u093e \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0938\u0947 \u091c\u094b\u0921\u093c\u0928\u0947 \u092e\u0947\u0902 \u092e\u0926\u0926 \u0915\u0930\u0947\u0917\u093e\u0964",
+        ],
+      ]
+    : [
+        ["Is treatment here really free?", "Yes. Doctors and hospitals listed on Freehospitals are intended to help underprivileged patients with free OPD, free tests, and free treatment support. Freehospitals itself does not charge patients."],
+        ["Can I find hospital-affiliated doctors?", "Yes. You can search by hospital or clinic name to find linked doctors, or look for private clinic doctors as well."],
+        ["How can I use this service?", "Share your name, city, and health concern. Our care desk team will contact you and help connect you with the right doctor or hospital."],
+        ["Will I need any documents?", "In most cases, no. Some hospitals may ask for BPL card or Aadhaar. The care desk will let you know in advance if anything is needed."],
+        ["What should I do in an emergency?", "Dial 108 immediately or use 112 for emergency assistance. Visit the nearest government hospital. This website is not an emergency medical service."],
+        ["What happens after I submit a request?", "Your request reaches our team first. The care desk then contacts you and helps connect you with the right doctor or hospital."],
+      ];
+  faqLabels.forEach(([question, answer], index) => {
+    setText(`.faq-grid details:nth-child(${index + 1}) summary`, question);
+    setText(`.faq-grid details:nth-child(${index + 1}) p`, answer);
+  });
+  setText(
+    ".site-footer span",
+    currentLanguage === "hi"
+      ? "Freehospitals - \u091c\u0930\u0942\u0930\u0924\u092e\u0902\u0926 \u092e\u0930\u0940\u091c\u094b\u0902 \u0915\u094b \u092e\u0941\u092b\u094d\u0924 \u0921\u0949\u0915\u094d\u091f\u0930 \u0914\u0930 \u092e\u0941\u092b\u094d\u0924 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0938\u0947 \u091c\u094b\u0921\u093c\u0928\u0947 \u0915\u093e \u092e\u093f\u0936\u0928\u0964 \u092a\u0942\u0930\u0940 \u0924\u0930\u0939 \u092e\u0941\u092b\u094d\u0924\u0964 \u0915\u094b\u0908 \u0936\u0941\u0932\u094d\u0915 \u0928\u0939\u0940\u0902\u0964"
+      : "Freehospitals - a mission to connect underprivileged patients with free doctors and free hospitals. Completely free. No charges."
+  );
   setText('.site-footer a[href="#doctors"]', t("doctors"));
   setText('.site-footer a[href="#faq"]', t("faq"));
   setText('.site-footer a[href="privacy.html"]', t("privacy"));
   setText('.site-footer a[href="terms.html"]', t("terms"));
   setText(".footer-call", t("callDesk"));
+  setHtml(
+    ".footer-emergency",
+    currentLanguage === "hi"
+      ? '\u0906\u092a\u093e\u0924\u0915\u093e\u0932 \u092e\u0947\u0902 \u0915\u0949\u0932 \u0915\u0930\u0947\u0902: <a href="tel:108">108</a> | <a href="tel:112">112</a>'
+      : 'Emergency numbers: <a href="tel:108">108</a> | <a href="tel:112">112</a>'
+  );
   setText("#contactForm .eyebrow", t("contactDoctor"));
   setText("#contactDoctorName", selectedDoctorId.value === "0" ? t("helpMeFind") : selectedDoctorId.value ? contactDoctorName.textContent : t("requestCallback"));
-  setText("#contactForm .modal-copy", t("contactCopy"));
+  setText(
+    "#contactForm .modal-copy",
+    currentLanguage === "hi"
+      ? "\u0905\u092a\u0928\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u0938\u093e\u091d\u093e \u0915\u0930\u0947\u0902\u0964 \u0908\u092e\u0947\u0932 \u0926\u0947\u0928\u093e \u091c\u0930\u0942\u0930\u0940 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u091f\u0940\u092e \u092e\u094b\u092c\u093e\u0907\u0932 \u092f\u093e WhatsApp \u092a\u0930 \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930 \u0938\u0915\u0924\u0940 \u0939\u0948\u0964"
+      : "Share your details. Email is optional. Our care desk team can follow up with you on mobile or WhatsApp."
+  );
   setText('label[for="patientName"] span', t("patientName"));
   setText('label[for="patientPhone"] span', t("mobile"));
-  setText('label[for="patientEmail"] span', t("email"));
+  setText('label[for="patientWhatsapp"] span', currentLanguage === "hi" ? "WhatsApp \u0928\u0902\u092c\u0930" : "WhatsApp number");
+  setText('label[for="patientEmail"] span', currentLanguage === "hi" ? "\u0908\u092e\u0947\u0932 (\u0935\u0948\u0915\u0932\u094d\u092a\u093f\u0915)" : "Email (optional)");
   setText('label[for="patientCity"] span', t("city"));
   setText('label[for="patientAge"] span', t("age"));
   setText('label[for="patientGender"] span', t("gender"));
@@ -1758,7 +1872,12 @@ function applyTranslations() {
   setText('#contactForm button[type="submit"]', t("submitRequest"));
   setText("#whatsappButton", t("whatsappDesk"));
   setText("#emailButton", t("openEmail"));
-  setText("#contactMessage", t("submitOnce"));
+  setText(
+    "#contactMessage",
+    currentLanguage === "hi"
+      ? "\u090f\u0915 \u092c\u093e\u0930 \u0905\u0928\u0941\u0930\u094b\u0927 \u092d\u0947\u091c\u0947\u0902, \u0939\u092e\u093e\u0930\u0940 \u091f\u0940\u092e \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0947\u0917\u0940\u0964"
+      : "Submit the request once and our team will contact you."
+  );
   setText('.mobile-contact-bar a[href^="tel"]', t("callCareDesk"));
   setText('.mobile-contact-bar a[href="#doctors"]', t("findDoctorMobile"));
   setText("#menuToggle", t("menu"));
@@ -1796,6 +1915,7 @@ function applyTranslations() {
   setOptionText("#preferredContact", 0, currentLanguage === "hi" ? "\u092b\u094b\u0928 \u0915\u0949\u0932" : "Phone call");
   setOptionText("#preferredContact", 1, "WhatsApp");
   setOptionText("#preferredContact", 2, currentLanguage === "hi" ? "\u0908\u092e\u0947\u0932" : "Email");
+  setPlaceholder("#patientWhatsapp", currentLanguage === "hi" ? "\u092e\u094b\u092c\u093e\u0907\u0932 \u0928\u0902\u092c\u0930 \u091c\u0948\u0938\u093e \u0939\u0940 \u0939\u094b \u0924\u094b \u0916\u093e\u0932\u0940 \u091b\u094b\u0921\u093c\u0947\u0902" : "Leave blank if it is the same as your mobile number");
   setPlaceholder("#preferredTime", currentLanguage === "hi" ? "\u0906\u091c \u0936\u093e\u092e, \u0915\u0932 \u0938\u0941\u092c\u0939" : "Today evening, tomorrow morning");
   setPlaceholder("#patientMessage", currentLanguage === "hi" ? "\u0915\u0943\u092a\u092f\u093e \u0905\u092a\u0928\u0940 \u091c\u0930\u0942\u0930\u0924 \u0938\u0902\u0915\u094d\u0937\u0947\u092a \u092e\u0947\u0902 \u0932\u093f\u0916\u0947\u0902" : "Briefly describe what you need help with");
 
@@ -1833,15 +1953,37 @@ function applyTranslations() {
   sortSelect.options[1].textContent = t("highestRating");
   sortSelect.options[2].textContent = t("soonest");
 
-  if (currentLanguage === "hi") {
-    setText("#contactForm .modal-copy", "\u0905\u092a\u0928\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u0938\u093e\u091d\u093e \u0915\u0930\u0947\u0902\u0964 \u0906\u092a\u0915\u093e \u0905\u0928\u0941\u0930\u094b\u0927 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u0924\u0915 \u092a\u0939\u0941\u0902\u091a \u091c\u093e\u090f\u0917\u093e \u0914\u0930 \u0939\u092e\u093e\u0930\u0940 \u091f\u0940\u092e \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0947\u0917\u0940\u0964");
-    setText(".faq-grid details:nth-child(4) summary", "\u0905\u0928\u0941\u0930\u094b\u0927 \u092d\u0947\u091c\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0915\u094d\u092f\u093e \u0939\u094b\u0917\u093e?");
-    setText(".faq-grid details:nth-child(4) p", "\u0906\u092a\u0915\u093e \u0905\u0928\u0941\u0930\u094b\u0927 \u0939\u092e\u093e\u0930\u0940 \u091f\u0940\u092e \u0924\u0915 \u092a\u0939\u0941\u0902\u091a \u091c\u093e\u090f\u0917\u093e\u0964 \u0907\u0938\u0915\u0947 \u092c\u093e\u0926 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0915\u0947 \u0938\u0939\u0940 \u0921\u0949\u0915\u094d\u091f\u0930 \u0938\u0947 \u091c\u094b\u0921\u093c\u0928\u0947 \u092e\u0947\u0902 \u092e\u0926\u0926 \u0915\u0930\u0947\u0917\u093e\u0964");
-  } else {
-    setText("#contactForm .modal-copy", "Share your details. Your request will be saved for the care desk and our team will contact you.");
-    setText(".faq-grid details:nth-child(4) summary", "What happens after I submit a request?");
-    setText(".faq-grid details:nth-child(4) p", "Your request reaches our team first. The care desk then contacts you and helps connect you with the right doctor.");
-  }
+  setText(".section-copy + .steps article:nth-child(1) h3", document.querySelector("#missionStep1Title")?.textContent || "");
+  setText("#how-it-works-title", currentLanguage === "hi" ? "\u092e\u0926\u0926 \u092a\u093e\u0928\u0947 \u0915\u093e \u0906\u0938\u093e\u0928 \u0924\u0930\u0940\u0915\u093e" : "How the service works");
+  setText(
+    "#how-it-works .section-copy p:not(.eyebrow)",
+    currentLanguage === "hi"
+      ? "\u0915\u092e \u092a\u0922\u093c\u0947-\u0932\u093f\u0916\u0947 \u092f\u093e \u092a\u0939\u0932\u0940 \u092c\u093e\u0930 \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u0907\u0938\u094d\u0924\u0947\u092e\u093e\u0932 \u0915\u0930\u0928\u0947 \u0935\u093e\u0932\u0947 \u092e\u0930\u0940\u091c \u092d\u0940 \u0915\u0941\u091b \u0906\u0938\u093e\u0928 \u0915\u0926\u092e\u094b\u0902 \u092e\u0947\u0902 \u092e\u0926\u0926 \u092e\u093e\u0902\u0917 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964"
+      : "Even first-time internet users can ask for help through a few simple steps."
+  );
+  setText("#missionStep1Title", currentLanguage === "hi" ? "\u0905\u092a\u0928\u0940 \u092c\u0940\u092e\u093e\u0930\u0940 \u0914\u0930 \u0936\u0939\u0930 \u092c\u0924\u093e\u090f\u0902" : "Tell us your illness and city");
+  setText("#missionStep1Copy", currentLanguage === "hi" ? "\u092b\u0949\u0930\u094d\u092e \u092e\u0947\u0902 \u0905\u092a\u0928\u0940 \u092a\u0930\u0947\u0936\u093e\u0928\u0940, \u0936\u0939\u0930 \u0914\u0930 \u092e\u094b\u092c\u093e\u0907\u0932 \u0928\u0902\u092c\u0930 \u092d\u0930\u0947\u0902 \u0924\u093e\u0915\u093f \u0939\u092e\u093e\u0930\u0940 \u091f\u0940\u092e \u0906\u092a\u0915\u0940 \u091c\u0930\u0942\u0930\u0924 \u0938\u092e\u091d \u0938\u0915\u0947\u0964" : "Share your concern, city, and mobile number so our team understands the need.");
+  setText("#missionStep2Title", currentLanguage === "hi" ? "\u0939\u092e \u0938\u0939\u0940 \u092e\u0941\u092b\u094d\u0924 \u0921\u0949\u0915\u094d\u091f\u0930 \u092f\u093e \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0922\u0942\u0902\u0922\u0947\u0902\u0917\u0947" : "We find the right free doctor or hospital");
+  setText("#missionStep2Copy", currentLanguage === "hi" ? "\u0939\u092e \u0909\u092a\u0932\u092c\u094d\u0927 \u0928\u0947\u091f\u0935\u0930\u094d\u0915 \u092e\u0947\u0902 \u0909\u0928 \u0921\u0949\u0915\u094d\u091f\u0930 \u0914\u0930 \u0905\u0938\u094d\u092a\u0924\u093e\u0932\u094b\u0902 \u0915\u094b \u0922\u0942\u0902\u0922\u0924\u0947 \u0939\u0948\u0902 \u091c\u094b \u091c\u0930\u0942\u0930\u0924\u092e\u0902\u0926 \u092e\u0930\u0940\u091c\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f \u092e\u0941\u092b\u094d\u0924 \u0938\u0941\u0935\u093f\u0927\u093e \u0926\u0947\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930 \u0939\u0948\u0902\u0964" : "We look within the network for providers ready to support underprivileged patients with free care.");
+  setText("#missionStep3Title", currentLanguage === "hi" ? "\u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0947\u0917\u093e" : "The care desk follows up with you");
+  setText("#missionStep3Copy", currentLanguage === "hi" ? "\u0939\u092e\u093e\u0930\u0940 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u091f\u0940\u092e \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0915\u0947 \u0906\u0917\u0947 \u0915\u0940 \u092a\u094d\u0930\u0915\u094d\u0930\u093f\u092f\u093e, \u0938\u092e\u092f \u0914\u0930 \u091c\u0930\u0942\u0930\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u0938\u093e\u091d\u093e \u0915\u0930\u0947\u0917\u0940\u0964" : "Our care desk team shares the next steps, timing, and any important details.");
+  setText("#impact-title", currentLanguage === "hi" ? "\u0939\u092e\u093e\u0930\u093e \u0928\u0947\u091f\u0935\u0930\u094d\u0915 \u092c\u0922\u093c \u0930\u0939\u093e \u0939\u0948" : "The network is growing");
+  setText(".impact-section .section-copy .eyebrow", currentLanguage === "hi" ? "\u0935\u093f\u0936\u094d\u0935\u093e\u0938 \u0915\u0947 \u0938\u0902\u0915\u0947\u0924" : "Trust signals");
+  setText(".impact-section .section-copy p:not(.eyebrow)", currentLanguage === "hi" ? "\u092f\u0947 \u0906\u0902\u0915\u0921\u093c\u0947 \u0938\u093e\u0907\u091f \u092a\u0930 \u0909\u092a\u0932\u092c\u094d\u0927 \u092e\u094c\u091c\u0942\u0926\u093e \u0921\u0949\u0915\u094d\u091f\u0930, \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0914\u0930 \u0936\u0939\u0930\u094b\u0902 \u0915\u0940 \u0938\u0902\u0916\u094d\u092f\u093e \u0915\u0947 \u0906\u0927\u093e\u0930 \u092a\u0930 \u0926\u093f\u0916\u093e\u090f \u091c\u093e \u0930\u0939\u0947 \u0939\u0948\u0902\u0964" : "These numbers are based on the doctors, hospitals, and cities currently available on the site.");
+  setText("#impactDoctorsLabel", currentLanguage === "hi" ? "\u092e\u0941\u092b\u094d\u0924 \u0921\u0949\u0915\u094d\u091f\u0930" : "Free doctors");
+  setText("#impactHospitalsLabel", currentLanguage === "hi" ? "\u092e\u0941\u092b\u094d\u0924 \u0905\u0938\u094d\u092a\u0924\u093e\u0932" : "Free hospitals");
+  setText("#impactCitiesLabel", currentLanguage === "hi" ? "\u0936\u0939\u0930\u094b\u0902 \u092e\u0947\u0902 \u0909\u092a\u0932\u092c\u094d\u0927" : "Cities covered");
+  setText("#eligibility-title", currentLanguage === "hi" ? "\u092f\u0939 \u0938\u0947\u0935\u093e \u0909\u0928 \u0932\u094b\u0917\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f \u0939\u0948 \u091c\u094b \u0907\u0932\u093e\u091c \u0915\u093e \u0916\u0930\u094d\u091a \u0928\u0939\u0940\u0902 \u0909\u0920\u093e \u0938\u0915\u0924\u0947\u0964" : "This service is for people who cannot afford treatment.");
+  setText("#eligibilityCopy", currentLanguage === "hi" ? "\u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0915\u093f\u0938\u0940 \u0906\u092f \u092a\u094d\u0930\u092e\u093e\u0923 \u0915\u0940 \u091c\u0930\u0942\u0930\u0924 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u092a\u0939\u0932\u0947 \u0939\u092e\u0938\u0947 \u091c\u0941\u0921\u093c\u0947\u0902, \u092b\u093f\u0930 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u092c\u0924\u093e\u090f\u0917\u093e \u0915\u093f \u0915\u093f\u0938\u0940 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0915\u094b BPL \u0915\u093e\u0930\u094d\u0921, \u0906\u0927\u093e\u0930 \u092f\u093e \u0905\u0928\u094d\u092f \u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c \u091a\u093e\u0939\u093f\u090f \u092f\u093e \u0928\u0939\u0940\u0902\u0964" : "You do not need income proof just to reach out. First contact us, then the care desk will tell you if any hospital needs BPL card, Aadhaar, or other documents.");
+  setText("#testimonials-title", currentLanguage === "hi" ? "\u092e\u0930\u0940\u091c\u094b\u0902 \u0915\u0940 \u0915\u0939\u093e\u0928\u093f\u092f\u093e\u0902" : "Patient stories");
+  setText(".testimonials-section .section-copy .eyebrow", currentLanguage === "hi" ? "\u092e\u0930\u0940\u091c\u094b\u0902 \u0915\u093e \u092d\u0930\u094b\u0938\u093e" : "Patient trust");
+  setText("#testimonialsCopy", currentLanguage === "hi" ? "\u092e\u0930\u0940\u091c\u094b\u0902 \u0915\u0940 \u0905\u0928\u0941\u092e\u0924\u093f \u092e\u093f\u0932\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u092f\u0939\u093e\u0902 \u0909\u0928\u0915\u0940 \u0935\u093e\u0938\u094d\u0924\u0935\u093f\u0915 \u0915\u0939\u093e\u0928\u093f\u092f\u093e\u0902 \u091c\u094b\u0921\u093c\u0940 \u091c\u093e\u090f\u0902\u0917\u0940\u0964 \u092b\u093f\u0932\u0939\u093e\u0932 \u092f\u0939 \u0905\u0928\u0941\u092d\u093e\u0917 \u092d\u0935\u093f\u0937\u094d\u092f \u0915\u0947 \u092d\u0930\u094b\u0938\u0947\u092e\u0902\u0926 \u0905\u0928\u0941\u092d\u0935\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930 \u0930\u0916\u093e \u0917\u092f\u093e \u0939\u0948\u0964" : "Real patient stories will be added here with consent. For now, this section is prepared for future trust-building testimonials.");
+  setText("#join-network-title", currentLanguage === "hi" ? "\u0915\u094d\u092f\u093e \u0906\u092a \u092e\u0941\u092b\u094d\u0924 \u0938\u0947\u0935\u093e\u090f\u0902 \u0926\u0947\u0928\u093e \u091a\u093e\u0939\u0924\u0947 \u0939\u0948\u0902? \u0939\u092e\u0938\u0947 \u091c\u0941\u0921\u093c\u0947\u0902\u0964" : "Do you want to offer free services? Join us.");
+  setText(".join-network-section .section-copy .eyebrow", currentLanguage === "hi" ? "\u0928\u0947\u091f\u0935\u0930\u094d\u0915 \u0938\u0947 \u091c\u0941\u0921\u093c\u0947\u0902" : "Join the network");
+  setText("#joinNetworkCopy", currentLanguage === "hi" ? "\u0921\u0949\u0915\u094d\u091f\u0930, \u0915\u094d\u0932\u093f\u0928\u093f\u0915 \u0914\u0930 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0905\u092a\u0928\u0947 \u0928\u0947\u091f\u0935\u0930\u094d\u0915 \u0915\u094b \u092c\u0922\u093c\u093e\u0928\u0947 \u0914\u0930 \u091c\u0930\u0942\u0930\u0924\u092e\u0902\u0926 \u092e\u0930\u0940\u091c\u094b\u0902 \u0924\u0915 \u092a\u0939\u0941\u0902\u091a\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f Freehospitals \u0938\u0947 \u091c\u0941\u0921\u093c \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964" : "Doctors, clinics, and hospitals can join Freehospitals to expand the network and reach underprivileged patients.");
+  setText("#joinNetworkLink", currentLanguage === "hi" ? "\u0908\u092e\u0947\u0932 \u0938\u0947 \u091c\u0941\u0921\u093c\u0947\u0902" : "Join by email");
+
+  renderImpactStats();
 
   updateAuthButton();
   renderCategoryFilters();
@@ -2010,16 +2152,26 @@ contactForm.addEventListener("submit", async (event) => {
   const submitButton = contactForm.querySelector('button[type="submit"]');
   const originalLabel = submitButton.textContent;
 
-  if (String(formData.get("website") || "").trim()) {
-    contactMessage.textContent = "Request could not be submitted. Please call the care desk.";
-    contactMessage.className = "form-note error";
-    return;
-  }
-
   if (!isValidIndianPhone(formData.get("patientPhone"))) {
     contactMessage.textContent = t("invalidPhone");
     contactMessage.className = "form-note error";
     contactForm.patientPhone.focus();
+    return;
+  }
+
+  const whatsappValue = String(formData.get("patientWhatsapp") || "").trim();
+  if (whatsappValue && !isValidIndianPhone(whatsappValue)) {
+    contactMessage.textContent = currentLanguage === "hi" ? "कृपया सही WhatsApp नंबर दर्ज करें।" : "Please enter a valid WhatsApp number.";
+    contactMessage.className = "form-note error";
+    contactForm.patientWhatsapp.focus();
+    return;
+  }
+
+  const emailValue = String(formData.get("patientEmail") || "").trim();
+  if (emailValue && !emailValue.includes("@")) {
+    contactMessage.textContent = currentLanguage === "hi" ? "कृपया सही ईमेल पता दर्ज करें।" : "Please enter a valid email address.";
+    contactMessage.className = "form-note error";
+    contactForm.patientEmail.focus();
     return;
   }
 
@@ -2031,7 +2183,8 @@ contactForm.addEventListener("submit", async (event) => {
     doctorState: doctor.state,
     patientName: String(formData.get("patientName") || "").trim(),
     patientPhone: String(formData.get("patientPhone") || "").trim(),
-    patientEmail: String(formData.get("patientEmail") || "").trim(),
+    patientWhatsapp: whatsappValue || String(formData.get("patientPhone") || "").trim(),
+    patientEmail: emailValue,
     patientCity: String(formData.get("patientCity") || "").trim(),
     patientAge: String(formData.get("patientAge") || "").trim(),
     patientGender: String(formData.get("patientGender") || "").trim(),
@@ -2159,6 +2312,7 @@ anotherRequest.addEventListener("click", () => {
   contactMessage.className = "form-note";
   contactForm.patientMessage.value = "";
   contactForm.preferredTime.value = "";
+  contactForm.patientWhatsapp.value = "";
 });
 
 contactForm.querySelectorAll(".choice-chips").forEach((group) => {

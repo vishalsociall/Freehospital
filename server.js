@@ -204,15 +204,28 @@ function routePath(req) {
 }
 
 function validateContact(payload) {
-  const required = ["doctorName", "doctorSpecialty", "patientName", "patientPhone", "patientEmail", "patientCity", "patientMessage"];
+  const required = ["doctorName", "doctorSpecialty", "patientName", "patientPhone", "patientCity", "patientMessage"];
   const missing = required.filter((field) => !String(payload[field] || "").trim());
 
   if (missing.length > 0) {
     return `Missing required fields: ${missing.join(", ")}`;
   }
 
-  if (!String(payload.patientEmail).includes("@")) {
+  if (String(payload.patientEmail || "").trim() && !String(payload.patientEmail).includes("@")) {
     return "Please provide a valid email address.";
+  }
+
+  if (String(payload.patientWhatsapp || "").trim()) {
+    const whatsappDigits = String(payload.patientWhatsapp || "").replace(/\D/g, "");
+    const indianWhatsapp =
+      whatsappDigits.startsWith("91") && whatsappDigits.length === 12
+        ? whatsappDigits.slice(2)
+        : whatsappDigits.startsWith("0") && whatsappDigits.length === 11
+          ? whatsappDigits.slice(1)
+          : whatsappDigits;
+    if (!/^[6-9]\d{9}$/.test(indianWhatsapp)) {
+      return "Please provide a valid WhatsApp number.";
+    }
   }
 
   const phoneDigits = String(payload.patientPhone || "").replace(/\D/g, "");
@@ -224,10 +237,6 @@ function validateContact(payload) {
         : phoneDigits;
   if (!/^[6-9]\d{9}$/.test(indianMobile)) {
     return "Please provide a valid 10 digit Indian mobile number.";
-  }
-
-  if (String(payload.website || "").trim()) {
-    return "The request could not be submitted.";
   }
 
   return "";
@@ -871,7 +880,8 @@ function emailBody(submission) {
     `Doctor location: ${submission.doctorCity}, ${submission.doctorState}`,
     `Patient name: ${submission.patientName}`,
     `Patient phone: ${submission.patientPhone}`,
-    `Patient email: ${submission.patientEmail}`,
+    `Patient WhatsApp: ${submission.patientWhatsapp || submission.patientPhone}`,
+    `Patient email: ${submission.patientEmail || "Not provided"}`,
     `Patient city: ${submission.patientCity}`,
     `Patient age: ${submission.patientAge || "Not provided"}`,
     `Patient gender: ${submission.patientGender || "Not provided"}`,
@@ -890,6 +900,7 @@ function whatsappAlertBody(submission) {
     `Type: ${submission.requestType || "doctor"}`,
     `Patient: ${submission.patientName}`,
     `Phone: ${submission.patientPhone}`,
+    `WhatsApp: ${submission.patientWhatsapp || submission.patientPhone}`,
     `City: ${submission.patientCity}`,
     `Doctor/Hospital: ${submission.doctorName}${submission.hospitalName ? ` / ${submission.hospitalName}` : ""}`,
     `Specialty: ${submission.doctorSpecialty}`,
@@ -904,19 +915,24 @@ async function sendViaResend(submission) {
     return { sent: false, reason: "RESEND_API_KEY is not configured." };
   }
 
+  const emailPayload = {
+    from: process.env.CONTACT_FROM || "Freehospitals <onboarding@resend.dev>",
+    to: [contactTo],
+    subject:
+      submission.requestType === "hospital"
+        ? `Hospital request for ${submission.hospitalName || submission.doctorName}`
+        : `Doctor contact request for ${submission.doctorName}`,
+    text: emailBody(submission),
+  };
+  if (submission.patientEmail) emailPayload.reply_to = submission.patientEmail;
+
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      from: process.env.CONTACT_FROM || "Freehospitals <onboarding@resend.dev>",
-      to: [contactTo],
-      reply_to: submission.patientEmail,
-      subject: `Doctor contact request for ${submission.doctorName}`,
-      text: emailBody(submission),
-    }),
+    body: JSON.stringify(emailPayload),
   });
 
   if (!response.ok) {
@@ -992,6 +1008,7 @@ async function handleContact(req, res) {
       hospitalName: String(payload.hospitalName || "").trim(),
       patientName: String(payload.patientName).trim(),
       patientPhone: String(payload.patientPhone).trim(),
+      patientWhatsapp: String(payload.patientWhatsapp || payload.patientPhone || "").trim(),
       patientEmail: String(payload.patientEmail).trim(),
       patientCity: String(payload.patientCity).trim(),
       patientAge: String(payload.patientAge || "").trim(),

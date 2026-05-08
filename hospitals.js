@@ -34,8 +34,8 @@ const translations = {
     navHospitals: "Find Hospitals",
     urgentCare: "Need urgent care?",
     affiliatedHospitals: "Affiliated hospitals",
-    hospitalHeroTitle: "Find hospitals connected with care support.",
-    hospitalHeroText: "Search by hospital name, city, state, specialty, or service. The Freehospitals care desk can help you connect.",
+    hospitalHeroTitle: "Find hospitals that offer free admission, free surgeries, and free treatment.",
+    hospitalHeroText: "These hospitals are intended to support underprivileged patients with free OPD, free surgeries, free medicines, and free admission. Search by city, illness, or specialty.",
     searchHospitals: "Search hospitals",
     findDoctors: "Find doctors",
     hospitalSearchLabel: "Hospital, specialty, service, or city",
@@ -83,15 +83,15 @@ const translations = {
     helpWith: "What do you need help with?",
     hospitalConsent: "I agree that Freehospitals may contact me about this hospital request.",
     submitRequest: "Submit request",
-    requestHint: "Submit once, then call or WhatsApp the care desk.",
+    requestHint: "Submit once and our team will contact you.",
     savingRequest: "Saving request...",
-    requestSaved: "Request saved. The care desk can now follow up.",
-    stillCall: "You can still call or WhatsApp the care desk.",
+    requestSaved: "Your request was sent successfully. The care desk team will contact you soon.",
+    stillCall: "You can still call the care desk if the request is urgent.",
     allHospitalTypes: "All hospital types",
     allStates: "All states",
     allCities: "All cities",
     allServices: "All services",
-    footerText: "Freehospitals helps patients discover doctors and request contact support.",
+    footerText: "Freehospitals - a mission to connect underprivileged patients with free doctors and free hospitals. Completely free. No charges.",
     privacy: "Privacy Policy",
     terms: "Terms",
   },
@@ -101,8 +101,8 @@ const translations = {
     navHospitals: "\u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0916\u094b\u091c\u0947\u0902",
     urgentCare: "\u0924\u0941\u0930\u0902\u0924 \u0926\u0947\u0916\u092d\u093e\u0932 \u091a\u093e\u0939\u093f\u090f?",
     affiliatedHospitals: "\u0938\u0902\u092c\u0926\u094d\u0927 \u0905\u0938\u094d\u092a\u0924\u093e\u0932",
-    hospitalHeroTitle: "\u0915\u0947\u092f\u0930 \u0938\u092a\u094b\u0930\u094d\u091f \u0938\u0947 \u091c\u0941\u0921\u093c\u0947 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0922\u0942\u0902\u0922\u0947\u0902\u0964",
-    hospitalHeroText: "\u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0928\u093e\u092e, \u0936\u0939\u0930, \u0930\u093e\u091c\u094d\u092f, \u0935\u093f\u0936\u0947\u0937\u0924\u093e \u092f\u093e \u0938\u0947\u0935\u093e \u0938\u0947 \u0916\u094b\u091c\u0947\u0902\u0964 Freehospitals \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u0915\u0928\u0947\u0915\u094d\u091f \u0915\u0930\u0928\u0947 \u092e\u0947\u0902 \u092e\u0926\u0926 \u0915\u0930\u0947\u0917\u093e\u0964",
+    hospitalHeroTitle: "\u092e\u0941\u092b\u094d\u0924 \u092d\u0930\u094d\u0924\u0940, \u092e\u0941\u092b\u094d\u0924 \u0911\u092a\u0930\u0947\u0936\u0928 \u0914\u0930 \u092e\u0941\u092b\u094d\u0924 \u0907\u0932\u093e\u091c \u0926\u0947\u0928\u0947 \u0935\u093e\u0932\u0947 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0916\u094b\u091c\u0947\u0902\u0964",
+    hospitalHeroText: "\u0907\u0928 \u0905\u0938\u094d\u092a\u0924\u093e\u0932\u094b\u0902 \u0928\u0947 \u0917\u0930\u0940\u092c \u0914\u0930 \u091c\u0930\u0942\u0930\u0924\u092e\u0902\u0926 \u092e\u0930\u0940\u091c\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f \u092e\u0941\u092b\u094d\u0924 OPD, \u092e\u0941\u092b\u094d\u0924 \u0911\u092a\u0930\u0947\u0936\u0928, \u092e\u0941\u092b\u094d\u0924 \u0926\u0935\u093e\u0907\u092f\u093e\u0902 \u0914\u0930 \u092e\u0941\u092b\u094d\u0924 \u092d\u0930\u094d\u0924\u0940 \u0915\u0940 \u0938\u0941\u0935\u093f\u0927\u093e \u0926\u0947\u0928\u0947 \u0915\u093e \u0938\u0902\u0915\u0932\u094d\u092a \u0932\u093f\u092f\u093e \u0939\u0948\u0964 \u0936\u0939\u0930, \u092c\u0940\u092e\u093e\u0930\u0940 \u092f\u093e \u0935\u093f\u0936\u0947\u0937\u0924\u093e \u0938\u0947 \u0905\u092a\u0928\u093e \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0922\u0942\u0902\u0922\u0947\u0902\u0964",
     searchHospitals: "\u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0916\u094b\u091c\u0947\u0902",
     findDoctors: "\u0921\u0949\u0915\u094d\u091f\u0930 \u0922\u0942\u0902\u0922\u0947\u0902",
     hospitalSearchLabel: "\u0905\u0938\u094d\u092a\u0924\u093e\u0932, \u0935\u093f\u0936\u0947\u0937\u0924\u093e, \u0938\u0947\u0935\u093e \u092f\u093e \u0936\u0939\u0930",
@@ -150,15 +150,15 @@ const translations = {
     helpWith: "\u0906\u092a\u0915\u094b \u0915\u093f\u0938 \u092e\u0926\u0926 \u0915\u0940 \u091c\u0930\u0942\u0930\u0924 \u0939\u0948?",
     hospitalConsent: "\u092e\u0948\u0902 \u0938\u0939\u092e\u0924 \u0939\u0942\u0902 \u0915\u093f Freehospitals \u0907\u0938 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0930\u093f\u0915\u094d\u0935\u0947\u0938\u094d\u091f \u0915\u0947 \u092c\u093e\u0930\u0947 \u092e\u0947\u0902 \u092e\u0941\u091d\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
     submitRequest: "\u0930\u093f\u0915\u094d\u0935\u0947\u0938\u094d\u091f \u092d\u0947\u091c\u0947\u0902",
-    requestHint: "\u090f\u0915 \u092c\u093e\u0930 \u0938\u092c\u092e\u093f\u091f \u0915\u0930\u0947\u0902, \u092b\u093f\u0930 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u0915\u094b \u0915\u0949\u0932 \u092f\u093e \u0935\u094d\u0939\u093e\u091f\u094d\u0938\u0910\u092a \u0915\u0930\u0947\u0902\u0964",
+    requestHint: "\u090f\u0915 \u092c\u093e\u0930 \u0905\u0928\u0941\u0930\u094b\u0927 \u092d\u0947\u091c\u0947\u0902, \u0939\u092e\u093e\u0930\u0940 \u091f\u0940\u092e \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0947\u0917\u0940\u0964",
     savingRequest: "\u0930\u093f\u0915\u094d\u0935\u0947\u0938\u094d\u091f \u0938\u0947\u0935 \u0939\u094b \u0930\u0939\u0940 \u0939\u0948...",
-    requestSaved: "\u0930\u093f\u0915\u094d\u0935\u0947\u0938\u094d\u091f \u0938\u0947\u0935 \u0939\u094b \u0917\u0908\u0964 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u092b\u0949\u0932\u094b \u0905\u092a \u0915\u0930 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
-    stillCall: "\u0906\u092a \u0905\u092d\u0940 \u092d\u0940 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u0915\u094b \u0915\u0949\u0932 \u092f\u093e \u0935\u094d\u0939\u093e\u091f\u094d\u0938\u0910\u092a \u0915\u0930 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964",
+    requestSaved: "\u0905\u0928\u0941\u0930\u094b\u0927 \u0938\u092b\u0932\u0924\u093e \u0938\u0947 \u092d\u0947\u091c \u0926\u093f\u092f\u093e \u0917\u092f\u093e\u0964 \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u091f\u0940\u092e \u091c\u0932\u094d\u0926 \u0906\u092a\u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0947\u0917\u0940\u0964",
+    stillCall: "\u092f\u0926\u093f \u092e\u093e\u092e\u0932\u093e \u091c\u0930\u0942\u0930\u0940 \u0939\u0948 \u0924\u094b \u0906\u092a \u0915\u0947\u092f\u0930 \u0921\u0947\u0938\u094d\u0915 \u0915\u094b \u0915\u0949\u0932 \u0915\u0930 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964",
     allHospitalTypes: "\u0938\u092d\u0940 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u092a\u094d\u0930\u0915\u093e\u0930",
     allStates: "\u0938\u092d\u0940 \u0930\u093e\u091c\u094d\u092f",
     allCities: "\u0938\u092d\u0940 \u0936\u0939\u0930",
     allServices: "\u0938\u092d\u0940 \u0938\u0947\u0935\u093e\u090f\u0902",
-    footerText: "Freehospitals \u092e\u0930\u0940\u091c\u094b\u0902 \u0915\u094b \u0921\u0949\u0915\u094d\u091f\u0930 \u0916\u094b\u091c\u0928\u0947 \u0914\u0930 \u0938\u0902\u092a\u0930\u094d\u0915 \u0938\u092a\u094b\u0930\u094d\u091f \u092e\u0947\u0902 \u092e\u0926\u0926 \u0915\u0930\u0924\u093e \u0939\u0948\u0964",
+    footerText: "Freehospitals - \u091c\u0930\u0942\u0930\u0924\u092e\u0902\u0926 \u092e\u0930\u0940\u091c\u094b\u0902 \u0915\u094b \u092e\u0941\u092b\u094d\u0924 \u0921\u0949\u0915\u094d\u091f\u0930 \u0914\u0930 \u092e\u0941\u092b\u094d\u0924 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0938\u0947 \u091c\u094b\u0921\u093c\u0928\u0947 \u0915\u093e \u092e\u093f\u0936\u0928\u0964 \u092a\u0942\u0930\u0940 \u0924\u0930\u0939 \u092e\u0941\u092b\u094d\u0924\u0964 \u0915\u094b\u0908 \u0936\u0941\u0932\u094d\u0915 \u0928\u0939\u0940\u0902\u0964",
     privacy: "\u092a\u094d\u0930\u093e\u0907\u0935\u0947\u0938\u0940 \u092a\u0949\u0932\u093f\u0938\u0940",
     terms: "\u0936\u0930\u094d\u0924\u0947\u0902",
   },
@@ -437,16 +437,30 @@ function applyHospitalTranslations() {
   if (hospitalLanguageSelect) hospitalLanguageSelect.value = currentLanguage;
   if (hospitalLanguageSelect?.querySelector('option[value="hi"]')) hospitalLanguageSelect.querySelector('option[value="hi"]').textContent = "\u0939\u093f\u0902\u0926\u0940";
   if (hospitalLanguageSelect?.querySelector('option[value="en"]')) hospitalLanguageSelect.querySelector('option[value="en"]').textContent = "English";
-  document.title = currentLanguage === "en" ? "Affiliated Hospitals | Freehospitals" : "\u0938\u0902\u092c\u0926\u094d\u0927 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 | Freehospitals";
+  document.title = currentLanguage === "en" ? "Hospitals Offering Free Admission and Free Surgeries | Freehospitals" : "\u092e\u0941\u092b\u094d\u0924 \u092d\u0930\u094d\u0924\u0940 \u0914\u0930 \u092e\u0941\u092b\u094d\u0924 \u0911\u092a\u0930\u0947\u0936\u0928 \u0926\u0947\u0928\u0947 \u0935\u093e\u0932\u0947 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 | Freehospitals";
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = t(element.dataset.i18n);
   });
+  const emergencyStrip = document.querySelector(".emergency-strip-text");
+  if (emergencyStrip) {
+    emergencyStrip.textContent =
+      currentLanguage === "hi"
+        ? "\u0906\u092a\u093e\u0924\u0915\u093e\u0932 \u0939\u0948? \u0924\u0941\u0930\u0902\u0924 108 \u0921\u093e\u092f\u0932 \u0915\u0930\u0947\u0902 | 112 \u0907\u092e\u0930\u091c\u0947\u0902\u0938\u0940 \u0938\u0939\u093e\u092f\u0924\u093e"
+        : "Emergency? Dial 108 now | 112 emergency support";
+  }
   hospitalSearch.placeholder =
     currentLanguage === "hi"
       ? "\u0915\u093e\u0930\u094d\u0921\u093f\u092f\u094b\u0932\u0949\u091c\u0940, \u0907\u092e\u0930\u091c\u0947\u0902\u0938\u0940, \u0905\u0939\u092e\u0926\u093e\u092c\u093e\u0926"
       : "Try cardiology, emergency, Ahmedabad";
   if (!hospitalCount.textContent || hospitalCount.textContent === "Loading hospitals") {
     hospitalCount.textContent = t("loadingHospitals");
+  }
+  const footerEmergency = document.querySelector(".footer-emergency");
+  if (footerEmergency) {
+    footerEmergency.innerHTML =
+      currentLanguage === "hi"
+        ? '\u0906\u092a\u093e\u0924\u0915\u093e\u0932 \u092e\u0947\u0902 \u0915\u0949\u0932 \u0915\u0930\u0947\u0902: <a href="tel:108">108</a> | <a href="tel:112">112</a>'
+        : 'Emergency numbers: <a href="tel:108">108</a> | <a href="tel:112">112</a>';
   }
 }
 

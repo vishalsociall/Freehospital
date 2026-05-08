@@ -3,12 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>अस्पताल खोजें | Freehospitals</title>
-    <meta name="description" content="Freehospitals पर अस्पताल खोजें। राज्य, शहर, अस्पताल प्रकार, विशेषता और सेवाओं के आधार पर सही अस्पताल देखें।" />
+    <title>मुफ्त भर्ती और मुफ्त ऑपरेशन देने वाले अस्पताल | Freehospitals</title>
+    <meta name="description" content="Freehospitals पर मुफ्त OPD, मुफ्त ऑपरेशन, मुफ्त दवाइयां और मुफ्त भर्ती देने वाले अस्पताल खोजें। शहर, बीमारी या विशेषता के आधार पर सही अस्पताल देखें।" />
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
     <link rel="stylesheet" href="/styles.css?v=20260413-2" />
   </head>
   <body>
+    <div class="emergency-strip">
+      <span class="emergency-strip-text">आपातकाल है? तुरंत 108 डायल करें | 112 इमरजेंसी सहायता</span>
+    </div>
     <header class="topbar">
       <a class="brand" href="/index.html" aria-label="Freehospitals home">
         <img class="brand-logo" src="/assets/freehospitals-logo.png" alt="Freehospitals" />
@@ -33,8 +36,8 @@
       <section class="search-panel hospital-hero">
         <div class="search-copy">
           <p class="eyebrow" data-i18n="affiliatedHospitals">संबद्ध अस्पताल</p>
-          <h1 data-i18n="hospitalHeroTitle">केयर सपोर्ट से जुड़े अस्पताल खोजें।</h1>
-          <p data-i18n="hospitalHeroText">अस्पताल नाम, शहर, राज्य, विशेषता या सेवा के आधार पर खोजें। Freehospitals केयर डेस्क आपको सही जगह तक पहुंचने में मदद करेगा।</p>
+          <h1 data-i18n="hospitalHeroTitle">मुफ्त भर्ती, मुफ्त ऑपरेशन और मुफ्त इलाज देने वाले अस्पताल खोजें।</h1>
+          <p data-i18n="hospitalHeroText">इन अस्पतालों ने गरीब और जरूरतमंद मरीजों के लिए मुफ्त OPD, मुफ्त ऑपरेशन, मुफ्त दवाइयां और मुफ्त भर्ती की सुविधा देने का संकल्प लिया है। शहर, बीमारी या विशेषता से अपना अस्पताल ढूंढें।</p>
           <div class="hero-actions">
             <a class="primary-link" href="#hospitals" data-i18n="searchHospitals">अस्पताल खोजें</a>
             <a class="secondary-link" href="/index.html#doctors" data-i18n="findDoctors">डॉक्टर खोजें</a>
@@ -140,7 +143,7 @@
     <footer class="site-footer">
       <div class="footer-brand">
         <strong>Freehospitals</strong>
-        <span data-i18n="footerText">Freehospitals मरीजों को डॉक्टर खोजने और संपर्क अनुरोध भेजने में मदद करता है।</span>
+        <span data-i18n="footerText">Freehospitals - जरूरतमंद मरीजों को मुफ्त डॉक्टर और मुफ्त अस्पताल से जोड़ने का मिशन। पूरी तरह मुफ्त। कोई शुल्क नहीं।</span>
       </div>
       <nav aria-label="Footer navigation">
         <a href="/index.html#doctors" data-i18n="navDoctors">डॉक्टर</a>
@@ -148,7 +151,10 @@
         <a href="/privacy.html" data-i18n="privacy">गोपनीयता नीति</a>
         <a href="/terms.html" data-i18n="terms">नियम</a>
       </nav>
-      <a class="footer-call" href="tel:+917838883008" data-i18n="callCareDesk">केयर डेस्क को कॉल करें</a>
+      <div class="footer-utility">
+        <a class="footer-call" href="tel:+917838883008" data-i18n="callCareDesk">केयर डेस्क को कॉल करें</a>
+        <span class="footer-emergency">आपातकाल में कॉल करें: <a href="tel:108">108</a> | <a href="tel:112">112</a></span>
+      </div>
     </footer>
     <script src="/hospitals.js"></script>
   </body>
