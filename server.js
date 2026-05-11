@@ -204,7 +204,7 @@ function routePath(req) {
 }
 
 function validateContact(payload) {
-  const required = ["doctorName", "doctorSpecialty", "patientName", "patientPhone", "patientCity", "patientMessage"];
+  const required = ["doctorName", "doctorSpecialty", "patientPhone", "patientCity", "patientMessage"];
   const missing = required.filter((field) => !String(payload[field] || "").trim());
 
   if (missing.length > 0) {
@@ -1006,10 +1006,10 @@ async function handleContact(req, res) {
       doctorState: String(payload.doctorState || "").trim(),
       hospitalId: String(payload.hospitalId || "").trim(),
       hospitalName: String(payload.hospitalName || "").trim(),
-      patientName: String(payload.patientName).trim(),
+      patientName: String(payload.patientName || "").trim(),
       patientPhone: String(payload.patientPhone).trim(),
       patientWhatsapp: String(payload.patientWhatsapp || payload.patientPhone || "").trim(),
-      patientEmail: String(payload.patientEmail).trim(),
+      patientEmail: String(payload.patientEmail || "").trim(),
       patientCity: String(payload.patientCity).trim(),
       patientAge: String(payload.patientAge || "").trim(),
       patientGender: String(payload.patientGender || "").trim(),

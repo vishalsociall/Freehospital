@@ -656,13 +656,15 @@ textarea {
 .impact-section,
 .eligibility-section,
 .testimonials-section,
-.join-network-section {
+.join-network-section,
+.helper-section {
   padding: clamp(44px, 7vw, 84px) clamp(18px, 5vw, 64px);
 }
 
 .mission-steps,
 .testimonials-section,
-.join-network-section {
+.join-network-section,
+.helper-section {
   background: #fff;
 }
 
@@ -676,7 +678,8 @@ textarea {
 
 .mission-step-grid,
 .impact-grid,
-.testimonial-grid {
+.testimonial-grid,
+.helper-grid {
   margin-top: 28px;
 }
 
@@ -687,7 +690,8 @@ textarea {
 }
 
 .impact-grid article,
-.testimonial-grid article {
+.testimonial-grid article,
+.helper-grid article {
   padding: 24px;
   background: #fff;
   border: 1px solid var(--line);
@@ -699,7 +703,7 @@ textarea {
   display: block;
   margin-bottom: 8px;
   color: var(--mint-dark);
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
   font-weight: 900;
 }
 
@@ -715,10 +719,34 @@ textarea {
   gap: 18px;
 }
 
+.helper-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
 .testimonial-grid strong {
   display: block;
   margin-bottom: 10px;
   font-size: 1.05rem;
+}
+
+.helper-grid strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+
+.helper-grid article {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.helper-grid p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
 }
 
 .eligibility-card {
@@ -746,6 +774,27 @@ textarea {
   flex-wrap: wrap;
   gap: 14px;
   margin-top: 22px;
+}
+
+.floating-whatsapp {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 32;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  color: #fff;
+  background: #25d366;
+  border-radius: 999px;
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
+  font-weight: 800;
+}
+
+.floating-whatsapp:hover {
+  background: #1ea956;
 }
 
 .feature-band {
@@ -2757,7 +2806,8 @@ output {
   }
 
   .impact-grid,
-  .testimonial-grid {
+  .testimonial-grid,
+  .helper-grid {
     grid-template-columns: 1fr;
   }
 
@@ -3112,7 +3162,8 @@ output {
   .impact-section,
   .eligibility-section,
   .testimonials-section,
-  .join-network-section {
+  .join-network-section,
+  .helper-section {
     padding: 28px 14px;
   }
 
@@ -3145,6 +3196,7 @@ output {
   .trust-card-grid,
   .impact-grid,
   .testimonial-grid,
+  .helper-grid,
   .symptom-grid,
   .faq-grid {
     gap: 10px;
@@ -3225,6 +3277,14 @@ output {
     padding: 0 6px;
     font-size: 0.8rem;
     text-align: center;
+  }
+
+  .floating-whatsapp {
+    right: 12px;
+    bottom: 74px;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.9rem;
   }
 
   .site-footer {
